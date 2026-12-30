@@ -1,16 +1,11 @@
 (() => {
-  document.documentElement.classList.add("js");
-
-  const header = document.querySelector(".site-header");
-  const toggle = document.querySelector(".nav-toggle");
-  const nav = document.querySelector(".site-nav");
-  const navLinks = [...document.querySelectorAll(".site-nav a")];
-  const year = document.querySelector("[data-year]");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const year = document.querySelector("[data-year]");
+  const toggle = document.querySelector(".nav-toggle");
+  const nav = document.querySelector(".nav-panel");
+  const navLinks = [...document.querySelectorAll(".nav-links a")];
 
-  if (year) {
-    year.textContent = String(new Date().getFullYear());
-  }
+  if (year) year.textContent = String(new Date().getFullYear());
 
   if (toggle && nav) {
     const setOpen = (open) => {
@@ -19,14 +14,8 @@
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     };
 
-    toggle.addEventListener("click", () => {
-      setOpen(!nav.classList.contains("is-open"));
-    });
-
-    navLinks.forEach((link) => {
-      link.addEventListener("click", () => setOpen(false));
-    });
-
+    toggle.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
+    navLinks.forEach((link) => link.addEventListener("click", () => setOpen(false)));
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") setOpen(false);
     });
@@ -45,56 +34,144 @@
           });
         });
       },
-      { rootMargin: "-45% 0px -45% 0px", threshold: 0.01 }
+      { rootMargin: "-40% 0px -50% 0px", threshold: 0.01 }
     );
     sections.forEach((section) => spy.observe(section));
   }
 
-  const reveals = [...document.querySelectorAll(".reveal")];
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    reveals.forEach((el) => el.classList.add("is-visible"));
-  } else {
-    const revealer = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.12 }
-    );
-    reveals.forEach((el) => revealer.observe(el));
-    window.setTimeout(() => {
-      reveals.forEach((el) => el.classList.add("is-visible"));
-    }, 1400);
+  const setBeat = (index) => {
+    document.querySelectorAll("[data-beat]").forEach((beat) => {
+      beat.classList.toggle("is-active", beat.getAttribute("data-beat") === String(index));
+    });
+    document.querySelectorAll("[data-visual]").forEach((visual) => {
+      visual.classList.toggle("is-active", visual.getAttribute("data-visual") === String(index));
+    });
+  };
+
+  if (reduceMotion || typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
+    document.querySelectorAll(".beat").forEach((beat) => {
+      beat.style.opacity = "1";
+    });
+    return;
   }
 
-  const starNodes = [...document.querySelectorAll("[data-stars-repo]")];
-  if (!starNodes.length) return;
+  gsap.registerPlugin(ScrollTrigger);
 
-  const formatStars = (count) => `${count} ${count === 1 ? "star" : "stars"}`;
+  let lenis = null;
+  if (typeof Lenis !== "undefined") {
+    lenis = new Lenis({
+      duration: 1.1,
+      smoothWheel: true,
+    });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add((time) => {
+      lenis.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
 
-  Promise.all(
-    starNodes.map(async (node) => {
-      const repo = node.getAttribute("data-stars-repo");
-      if (!repo) return;
-      try {
-        const response = await fetch(`https://api.github.com/repos/${repo}`, {
-          headers: { Accept: "application/vnd.github+json" },
-        });
-        if (!response.ok) return;
-        const data = await response.json();
-        if (typeof data.stargazers_count === "number") {
-          node.textContent = formatStars(data.stargazers_count);
-        }
-      } catch (_error) {
-        // Keep the hardcoded fallback already rendered in the HTML.
-      }
-    })
-  );
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (event) => {
+        const id = anchor.getAttribute("href");
+        if (!id || id === "#") return;
+        const target = document.querySelector(id);
+        if (!target) return;
+        event.preventDefault();
+        lenis.scrollTo(target, { offset: -48 });
+      });
+    });
+  }
 
-  if (header) {
-    header.dataset.ready = "true";
+  gsap.from(".hero .reveal-up", {
+    y: 36,
+    opacity: 0,
+    scale: 0.98,
+    duration: 1.05,
+    stagger: 0.08,
+    ease: "power3.out",
+  });
+
+  gsap.to(".hero-copy", {
+    y: 80,
+    opacity: 0.15,
+    scale: 0.94,
+    ease: "none",
+    scrollTrigger: {
+      trigger: ".hero",
+      start: "top top",
+      end: "bottom top",
+      scrub: true,
+    },
+  });
+
+  gsap.to("[data-parallax]", {
+    y: 120,
+    ease: "none",
+    scrollTrigger: {
+      trigger: ".hero",
+      start: "top top",
+      end: "bottom top",
+      scrub: true,
+    },
+  });
+
+  gsap.utils.toArray(".reveal-up").forEach((el) => {
+    if (el.closest(".hero")) return;
+    gsap.from(el, {
+      y: 48,
+      opacity: 0,
+      duration: 0.9,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: el,
+        start: "top 86%",
+      },
+    });
+  });
+
+  gsap.to(".grad", {
+    backgroundPosition: "100% 50%",
+    ease: "none",
+    scrollTrigger: {
+      trigger: ".grad",
+      start: "top 85%",
+      end: "top 40%",
+      scrub: true,
+    },
+  });
+
+  const counter = document.querySelector("[data-count]");
+  if (counter) {
+    const state = { value: 0 };
+    gsap.to(state, {
+      value: Number(counter.getAttribute("data-count")),
+      duration: 1.4,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: counter,
+        start: "top 80%",
+      },
+      onUpdate: () => {
+        counter.textContent = `${Math.round(state.value)}+`;
+      },
+    });
+  }
+
+  const pin = document.querySelector(".pin-section");
+  if (pin && window.innerWidth > 860) {
+    ScrollTrigger.create({
+      trigger: pin,
+      start: "top top",
+      end: "+=180%",
+      pin: true,
+      scrub: true,
+      onUpdate: (self) => {
+        const index = Math.min(2, Math.floor(self.progress * 3));
+        setBeat(index);
+      },
+    });
+  } else {
+    document.querySelectorAll(".beat").forEach((beat) => {
+      beat.style.opacity = "1";
+    });
   }
 })();
