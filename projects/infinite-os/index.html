@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Infinite OS — Rahul Singh Maraskole</title>
+    <meta
+      name="description"
+      content="Infinite OS: Open-source Linux desktop switcher with zero dual-booting, per-OS GB quotas, cgroups v2 host app deep-sleep, and instant snapshot resets."
+    />
+    <meta name="theme-color" content="#060606" />
+    <link rel="canonical" href="https://noooblien.github.io/projects/infinite-os/" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("rsm-mode");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
+          }
+        } catch (e) {}
+        document.documentElement.classList.add("js", "is-ready");
+      })();
+    </script>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body data-project-shader="infinite">
+    <canvas id="field-canvas" class="field-canvas" aria-hidden="true"></canvas>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <div class="cursor" id="cursor" aria-hidden="true">
+      <span class="cursor-ring"></span>
+      <span class="cursor-label mono" id="cursor-label"></span>
+    </div>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="chrome-top" id="chrome-top">
+      <a class="wordmark mono" href="/#work" data-cursor="INDEX">← ALL SYSTEMS</a>
+
+      <div class="chrome-telemetry mono" aria-hidden="true">
+        <span>SYS 05 / 07</span>
+        <span class="sep">/</span>
+        <span id="field-coords">X 0.50 · Y 0.50</span>
+      </div>
+
+      <nav class="chrome-nav mono" aria-label="Primary">
+        <a href="/#work">WORK</a>
+        <a href="/#profile">PROFILE</a>
+        <a href="/#contact">CONTACT</a>
+        <button class="mode-btn mono" type="button" id="mode-toggle" aria-label="Invert light and dark mode">
+          INVERT
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="case-hero">
+        <div class="case-kicker-row mono">
+          <span>05 / LINUX DESKTOP SYSTEMS</span>
+          <span data-stars-repo="Noooblien/infinite-os">★ 0</span>
+        </div>
+
+        <h1 class="case-title">Infinite OS</h1>
+
+        <p class="case-lede">
+          Goodbye dual boots. Download, quota-cap, launch, freeze, and reset dozens of Linux
+          operating systems on a live desktop with zero partitioning and zero reboots.
+        </p>
+
+        <div class="case-meta-grid">
+          <div class="case-meta-cell">
+            <span class="mono">STACK</span>
+            <span class="case-meta-val">Python · GTK4 · Incus · Wayland</span>
+          </div>
+          <div class="case-meta-cell">
+            <span class="mono">ISOLATION</span>
+            <span class="case-meta-val">cgroups v2 + btrfs / OverlayFS</span>
+          </div>
+          <div class="case-meta-cell">
+            <span class="mono">LICENSE</span>
+            <span class="case-meta-val">MIT Open Source</span>
+          </div>
+          <div class="case-meta-cell">
+            <span class="mono">REPOSITORY</span>
+            <span class="case-meta-val">
+              <a href="https://github.com/Noooblien/infinite-os" target="_blank" rel="noreferrer" data-cursor="GITHUB">
+                github.com/Noooblien/infinite-os ↗
+              </a>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <div class="case-body">
+        <section class="case-band">
+          <div class="case-band-label reveal-up">
+            <span class="mono section-kicker">01 / ARCHITECTURE</span>
+            <h2>Near-native multi-OS without <em class="serif">GRUB pain.</em></h2>
+          </div>
+
+          <div class="case-prose reveal-up">
+            <p>
+              Traditional dual booting forces brittle disk partitioning, fragile EFI entries, and
+              full reboots every time you want to test Kali, Arch, Fedora, or NixOS. Heavy desktop
+              VMs waste RAM and choke GPU throughput.
+            </p>
+            <p>
+              <strong>Infinite OS</strong> runs guest Linux distributions directly on your live host
+              kernel with real <code>/dev/dri/renderD128</code> GPU pass-through inside a nested
+              fullscreen Wayland session (<code>labwc</code> / <code>Xwayland</code>), while freezing
+              host apps to 0% CPU via <code>cgroups v2</code> until you switch back.
+            </p>
+
+            <div class="arch-flow" aria-label="Infinite OS subsystem architecture">
+              <div class="arch-node">
+                <span class="mono">UI LAYER</span>
+                <strong>GTK4 + Libadwaita</strong>
+                <span>Isolated in <code>infiniteos.slice</code> with SHA-256 SimpleStreams catalog</span>
+              </div>
+              <div class="arch-node">
+                <span class="mono">FREEZER</span>
+                <strong>cgroups v2 Sleep</strong>
+                <span>Freezes host <code>app.slice</code> to 0% CPU with optional RAM reclaim</span>
+              </div>
+              <div class="arch-node">
+                <span class="mono">STORAGE</span>
+                <strong>Per-OS GB Quotas</strong>
+                <span>8 GB to 250 GB caps via Incus <code>btrfs</code> or OverlayFS + clean snapshots</span>
+              </div>
+              <div class="arch-node">
+                <span class="mono">DISPLAY</span>
+                <strong>Nested Wayland</strong>
+                <span>Fullscreen <code>labwc</code> + <code>Xwayland</code> backed by <code>renderD128</code> GPU</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-band">
+          <div class="case-band-label reveal-up">
+            <span class="mono section-kicker">02 / SUPPORTED ENVIRONMENTS</span>
+            <h2>Dozens of distributions, <em class="serif">honest boundaries.</em></h2>
+          </div>
+
+          <div class="case-prose reveal-up">
+            <table class="metric-table">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Distributions</th>
+                  <th>Execution Mode</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Security</td>
+                  <td>Kali Linux, Parrot OS</td>
+                  <td>Native container (<code>renderD128</code> GPU)</td>
+                </tr>
+                <tr>
+                  <td>Rolling</td>
+                  <td>Arch Linux, CachyOS, openSUSE Tumbleweed, Void</td>
+                  <td>Native container (<code>renderD128</code> GPU)</td>
+                </tr>
+                <tr>
+                  <td>Desktop</td>
+                  <td>Fedora, Debian, Linux Mint, Ubuntu</td>
+                  <td>Native container (<code>renderD128</code> GPU)</td>
+                </tr>
+                <tr>
+                  <td>Lightweight / Dev</td>
+                  <td>Alpine Linux, NixOS</td>
+                  <td>Native container (<code>renderD128</code> GPU)</td>
+                </tr>
+                <tr>
+                  <td>Android (Host)</td>
+                  <td>LineageOS x86_64 (Waydroid + <code>binder_linux</code>)</td>
+                  <td>Host LXC container</td>
+                </tr>
+                <tr>
+                  <td>Windows (Optional)</td>
+                  <td>Windows 10 / 11 (<code>/dev/kvm</code> slot)</td>
+                  <td>Non-reboot VM fallback</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <ul class="spec-ledger">
+              <li>
+                <span class="mono spec-num">01</span>
+                <strong>Strict Host Safety Floor</strong>
+                <p>Enforces exact 8 GB to 250 GB guest storage quotas while always protecting a 25 GB safety margin on the host disk.</p>
+              </li>
+              <li>
+                <span class="mono spec-num">02</span>
+                <strong>Sub-Second Clean Reset</strong>
+                <p>Throw away broken experiments or pentest workspaces in under a second by restoring the clean base snapshot or resetting the writable overlay.</p>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="case-band">
+          <div class="case-band-label reveal-up">
+            <span class="mono section-kicker">03 / QUICKSTART (UBUNTU 24.04+)</span>
+            <h2>Install once, switch <em class="serif">instantly.</em></h2>
+          </div>
+
+          <div class="cmd-stack reveal-up">
+            <div class="cmd-row">
+              <div class="cmd-row-head">
+                <span class="mono">01 / CLONE &amp; INSTALL HOST DEPENDENCIES</span>
+                <button type="button" data-copy="git clone https://github.com/Noooblien/infinite-os.git && cd infinite-os && sudo ./scripts/install-host-deps.sh">
+                  <span data-copy-text>COPY</span>
+                </button>
+              </div>
+              <pre><code>git clone https://github.com/Noooblien/infinite-os.git
+cd infinite-os
+sudo ./scripts/install-host-deps.sh</code></pre>
+            </div>
+
+            <div class="cmd-row">
+              <div class="cmd-row-head">
+                <span class="mono">02 / LAUNCH SWITCHER</span>
+                <button type="button" data-copy="infiniteos-app">
+                  <span data-copy-text>COPY</span>
+                </button>
+              </div>
+              <pre><code>infiniteos-app</code></pre>
+            </div>
+
+            <div class="cmd-row">
+              <div class="cmd-row-head">
+                <span class="mono">03 / CLEAN UNINSTALL</span>
+                <button type="button" data-copy="sudo ./scripts/uninstall-host-deps.sh">
+                  <span data-copy-text>COPY</span>
+                </button>
+              </div>
+              <pre><code>sudo ./scripts/uninstall-host-deps.sh</code></pre>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="next-system">
+        <a class="next-system-link" href="/projects/timecapsule/" data-cursor="NEXT">
+          <div>
+            <span class="mono">NEXT SYSTEM · 06</span>
+            <div class="next-system-name">TimeCapsule</div>
+          </div>
+          <span class="next-system-arrow mono" aria-hidden="true">→</span>
+        </a>
+
+        <footer class="site-footer mono">
+          <div class="footer-links">
+            <a href="/#work">← ALL SYSTEMS</a>
+            <a href="https://github.com/Noooblien/infinite-os" target="_blank" rel="noreferrer">GITHUB REPOSITORY ↗</a>
+          </div>
+          <div class="footer-meta">
+            <span>© <span data-year>2026</span> RAHUL SINGH MARASKOLE</span>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <script src="/js/main.js" defer></script>
+  </body>
+</html>

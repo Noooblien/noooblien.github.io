@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AgentAd (AAP) — Rahul Singh Maraskole</title>
+    <meta
+      name="description"
+      content="AgentAd Protocol (AAP): Zero-jailbreak, machine-to-machine sponsored discovery and monetization protocol for autonomous AI agents."
+    />
+    <meta name="theme-color" content="#060606" />
+    <link rel="canonical" href="https://noooblien.github.io/projects/agentad/" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("rsm-mode");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
+          }
+        } catch (e) {}
+        document.documentElement.classList.add("js", "is-ready");
+      })();
+    </script>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body data-project-shader="agentad">
+    <canvas id="field-canvas" class="field-canvas" aria-hidden="true"></canvas>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <div class="cursor" id="cursor" aria-hidden="true">
+      <span class="cursor-ring"></span>
+      <span class="cursor-label mono" id="cursor-label"></span>
+    </div>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="chrome-top" id="chrome-top">
+      <a class="wordmark mono" href="/#work" data-cursor="INDEX">← ALL SYSTEMS</a>
+
+      <div class="chrome-telemetry mono" aria-hidden="true">
+        <span>SYS 03 / 07</span>
+        <span class="sep">/</span>
+        <span id="field-coords">X 0.50 · Y 0.50</span>
+      </div>
+
+      <nav class="chrome-nav mono" aria-label="Primary">
+        <a href="/#work">WORK</a>
+        <a href="/#profile">PROFILE</a>
+        <a href="/#contact">CONTACT</a>
+        <button class="mode-btn mono" type="button" id="mode-toggle" aria-label="Invert light and dark mode">
+          INVERT
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="case-hero">
+        <div class="case-kicker-row mono">
+          <span>03 / AGENTIC WEB PROTOCOL</span>
+          <span data-stars-repo="Noooblien/agentad">★ 1</span>
+        </div>
+
+        <h1 class="case-title">AgentAd</h1>
+
+        <p class="case-lede">
+          Zero-jailbreak, machine-to-machine sponsored discovery and monetization protocol (AAP)
+          built for the agentic web.
+        </p>
+
+        <div class="case-meta-grid">
+          <div class="case-meta-cell">
+            <span class="mono">LANGUAGE</span>
+            <span class="case-meta-val">Go</span>
+          </div>
+          <div class="case-meta-cell">
+            <span class="mono">AUCTION LATENCY</span>
+            <span class="case-meta-val">Sub-50ms Vickrey RTB</span>
+          </div>
+          <div class="case-meta-cell">
+            <span class="mono">ATTESTATION</span>
+            <span class="case-meta-val">Ed25519 Proof-of-Impression</span>
+          </div>
+          <div class="case-meta-cell">
+            <span class="mono">REPOSITORY</span>
+            <span class="case-meta-val">
+              <a href="https://github.com/Noooblien/agentad" target="_blank" rel="noreferrer" data-cursor="GITHUB">
+                github.com/Noooblien/agentad ↗
+              </a>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <div class="case-body">
+        <section class="case-band">
+          <div class="case-band-label reveal-up">
+            <span class="mono section-kicker">01 / PROTOCOL THESIS</span>
+            <h2>Monetizing the agentic web without <em class="serif">prompt injection.</em></h2>
+          </div>
+
+          <div class="case-prose reveal-up">
+            <p>
+              As autonomous agents generate zero-click answers across the web, publishers lose
+              monetization while agents absorb inference costs. Naively injecting free-text ads into
+              LLM contexts creates severe Indirect Prompt Injection (OWASP-LLM01) attack surfaces.
+            </p>
+            <p>
+              <strong>AgentAd (AAP)</strong> replaces natural-language ad copy with strictly typed
+              machine factsheets, runs sub-50ms zero-PII second-price auctions, sanitizes every
+              payload through an AST guardrail purifier, and issues Ed25519-signed Proof-of-Impression
+              receipts over a transparent MCP gateway.
+            </p>
+
+            <div class="arch-flow" aria-label="AgentAd protocol sequence">
+              <div class="arch-node">
+                <span class="mono">STEP 01</span>
+                <strong>Zero-PII Intent</strong>
+                <span>MCP gateway extracts typed intent from <code>tools/call</code> without user tracking</span>
+              </div>
+              <div class="arch-node">
+                <span class="mono">STEP 02</span>
+                <strong>RTB Engine</strong>
+                <span>Quality-weighted Vickrey second-price auction clears in under 50ms</span>
+              </div>
+              <div class="arch-node">
+                <span class="mono">STEP 03</span>
+                <strong>AST Purifier</strong>
+                <span>Enforces <code>vnd.agentad.factsheet+json</code> schema with zero free-form prompts</span>
+              </div>
+              <div class="arch-node">
+                <span class="mono">STEP 04</span>
+                <strong>Ed25519 PoI</strong>
+                <span>Signed nonced attestation receipt settles transparent 70/20/10 escrow</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-band">
+          <div class="case-band-label reveal-up">
+            <span class="mono section-kicker">02 / SPECIFICATION</span>
+            <h2>Five primitives in one <em class="serif">protocol.</em></h2>
+          </div>
+
+          <ul class="spec-ledger reveal-up">
+            <li>
+              <span class="mono spec-num">01</span>
+              <strong>Well-Known Discovery Manifest</strong>
+              <p>Publishers declare machine-readable monetization rules and ad slots at <code>/.well-known/agent-ads.json</code>.</p>
+            </li>
+            <li>
+              <span class="mono spec-num">02</span>
+              <strong>Typed Factsheet Media Type</strong>
+              <p><code>application/vnd.agentad.factsheet+json</code> guarantees purely structural fields, neutralizing indirect prompt-injection payloads by design.</p>
+            </li>
+            <li>
+              <span class="mono spec-num">03</span>
+              <strong>Sub-50ms Quality-Weighted RTB</strong>
+              <p>Second-price Vickrey clearing matches zero-PII intent vectors without stalling agent tool loops.</p>
+            </li>
+            <li>
+              <span class="mono spec-num">04</span>
+              <strong>Cryptographic Proof-of-Impression</strong>
+              <p>Nonced Ed25519 attestation receipts verify uncorrupted delivery without cookies or user identity tracking.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="case-band">
+          <div class="case-band-label reveal-up">
+            <span class="mono section-kicker">03 / QUICKSTART</span>
+            <h2>Run the <em class="serif">pipeline.</em></h2>
+          </div>
+
+          <div class="cmd-stack reveal-up">
+            <div class="cmd-row">
+              <div class="cmd-row-head">
+                <span class="mono">01 / CLONE &amp; RUN PIPELINE</span>
+                <button type="button" data-copy="git clone https://github.com/Noooblien/agentad.git && cd agentad && go test ./...">
+                  <span data-copy-text>COPY</span>
+                </button>
+              </div>
+              <pre><code>git clone https://github.com/Noooblien/agentad.git
+cd agentad
+go test ./...</code></pre>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="next-system">
+        <a class="next-system-link" href="/projects/zerokit/" data-cursor="NEXT">
+          <div>
+            <span class="mono">NEXT SYSTEM · 04</span>
+            <div class="next-system-name">ZeroKit</div>
+          </div>
+          <span class="next-system-arrow mono" aria-hidden="true">→</span>
+        </a>
+
+        <footer class="site-footer mono">
+          <div class="footer-links">
+            <a href="/#work">← ALL SYSTEMS</a>
+            <a href="https://github.com/Noooblien/agentad" target="_blank" rel="noreferrer">GITHUB REPOSITORY ↗</a>
+          </div>
+          <div class="footer-meta">
+            <span>© <span data-year>2026</span> RAHUL SINGH MARASKOLE</span>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <script src="/js/main.js" defer></script>
+  </body>
+</html>

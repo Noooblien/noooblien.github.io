@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TimeCapsule — Rahul Singh Maraskole</title>
+    <meta
+      name="description"
+      content="TimeCapsule: Zero-dependency personal Wayback Machine and self-hosted ISO 28500 WARC web archival engine in pure Go."
+    />
+    <meta name="theme-color" content="#060606" />
+    <link rel="canonical" href="https://noooblien.github.io/projects/timecapsule/" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("rsm-mode");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
+          }
+        } catch (e) {}
+        document.documentElement.classList.add("js", "is-ready");
+      })();
+    </script>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body data-project-shader="timecapsule">
+    <canvas id="field-canvas" class="field-canvas" aria-hidden="true"></canvas>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <div class="cursor" id="cursor" aria-hidden="true">
+      <span class="cursor-ring"></span>
+      <span class="cursor-label mono" id="cursor-label"></span>
+    </div>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="chrome-top" id="chrome-top">
+      <a class="wordmark mono" href="/#work" data-cursor="INDEX">← ALL SYSTEMS</a>
+
+      <div class="chrome-telemetry mono" aria-hidden="true">
+        <span>SYS 06 / 07</span>
+        <span class="sep">/</span>
+        <span id="field-coords">X 0.50 · Y 0.50</span>
+      </div>
+
+      <nav class="chrome-nav mono" aria-label="Primary">
+        <a href="/#work">WORK</a>
+        <a href="/#profile">PROFILE</a>
+        <a href="/#contact">CONTACT</a>
+        <button class="mode-btn mono" type="button" id="mode-toggle" aria-label="Invert light and dark mode">
+          INVERT
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="case-hero">
+        <div class="case-kicker-row mono">
+          <span>06 / WEB ARCHIVAL ENGINE</span>
+          <span data-stars-repo="Noooblien/timecapsule">★ 0</span>
+        </div>
+
+        <h1 class="case-title">TimeCapsule</h1>
+
+        <p class="case-lede">
+          Zero-dependency personal Wayback Machine and self-hosted web archival engine compiled to a
+          single pure-Go binary.
+        </p>
+
+        <div class="case-meta-grid">
+          <div class="case-meta-cell">
+            <span class="mono">LANGUAGE</span>
+            <span class="case-meta-val">Go (Standard Library Only)</span>
+          </div>
+          <div class="case-meta-cell">
+            <span class="mono">STANDARDS</span>
+            <span class="case-meta-val">ISO 28500 WARC · CDXJ 1.1 · RFC 7089</span>
+          </div>
+          <div class="case-meta-cell">
+            <span class="mono">PROOFS</span>
+            <span class="case-meta-val">SHA-256 Merkle + Ed25519</span>
+          </div>
+          <div class="case-meta-cell">
+            <span class="mono">REPOSITORY</span>
+            <span class="case-meta-val">
+              <a href="https://github.com/Noooblien/timecapsule" target="_blank" rel="noreferrer" data-cursor="GITHUB">
+                github.com/Noooblien/timecapsule ↗
+              </a>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <div class="case-body">
+        <section class="case-band">
+          <div class="case-band-label reveal-up">
+            <span class="mono section-kicker">01 / ENGINEERING DESIGN</span>
+            <h2>Archival permanence in a <em class="serif">single binary.</em></h2>
+          </div>
+
+          <div class="case-prose reveal-up">
+            <p>
+              Most self-hosted web archivers drag in Python virtualenvs, headless Chromium fleets,
+              and sprawling database containers just to save a web page reliably.
+            </p>
+            <p>
+              <strong>TimeCapsule</strong> is built strictly on the Go standard library with zero
+              external dependencies. It serializes complete hermetic single-file DOM snapshots,
+              emits multi-record ISO 28500 WARC suites, extracts distraction-free Markdown for
+              offline reading or LLM ingestion, and serves a built-in Wayback replay UI.
+            </p>
+
+            <div class="arch-flow" aria-label="TimeCapsule archival pipeline">
+              <div class="arch-node">
+                <span class="mono">CAPTURE</span>
+                <strong>Hermetic DOM</strong>
+                <span>Inlines CSS &amp; images as Data URIs and neutralizes active scripts</span>
+              </div>
+              <div class="arch-node">
+                <span class="mono">ARCHIVE</span>
+                <strong>ISO 28500 WARC</strong>
+                <span>Multi-record suites with Annex D GZIP concatenation and CDXJ/SURT index</span>
+              </div>
+              <div class="arch-node">
+                <span class="mono">DIFF &amp; WATCH</span>
+                <strong>Temporal LCS</strong>
+                <span>Monitors URLs automatically and highlights revisions across time</span>
+              </div>
+              <div class="arch-node">
+                <span class="mono">REPLAY</span>
+                <strong>Wayback UI &amp; CDX</strong>
+                <span>Built-in <code>/web/&lt;ts&gt;/&lt;url&gt;</code> replay, CDX API &amp; Memento headers</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-band">
+          <div class="case-band-label reveal-up">
+            <span class="mono section-kicker">02 / CORE CAPABILITIES</span>
+            <h2>Standards-compliant from <em class="serif">capture to proof.</em></h2>
+          </div>
+
+          <ul class="spec-ledger reveal-up">
+            <li>
+              <span class="mono spec-num">01</span>
+              <strong>Verbatim Single-File Serialization</strong>
+              <p>Inlines remote stylesheets, nested CSS assets, and images into Base64 Data URIs while neutralizing executable scripts into inert offline bundles.</p>
+            </li>
+            <li>
+              <span class="mono spec-num">02</span>
+              <strong>WARC Import, Export &amp; CDXJ 1.1</strong>
+              <p>Produces OutbackCDX and pywb-compatible SURT keys and exposes built-in <code>/cdx</code> and <code>/api/cdx</code> endpoints.</p>
+            </li>
+            <li>
+              <span class="mono spec-num">03</span>
+              <strong>Clean Reader &amp; Markdown Engine</strong>
+              <p>Strips navigation, sidebars, and ads to generate structured Markdown with YAML frontmatter and responsive Reader View HTML.</p>
+            </li>
+            <li>
+              <span class="mono spec-num">04</span>
+              <strong>Automated Watcher &amp; Cryptographic Integrity</strong>
+              <p>Continuously tracks page changes with LCS temporal diffing and seals archive revisions with SHA-256 Merkle trees and Ed25519 proofs.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="case-band">
+          <div class="case-band-label reveal-up">
+            <span class="mono section-kicker">03 / QUICKSTART</span>
+            <h2>Compile once, archive <em class="serif">offline.</em></h2>
+          </div>
+
+          <div class="cmd-stack reveal-up">
+            <div class="cmd-row">
+              <div class="cmd-row-head">
+                <span class="mono">01 / CLONE &amp; BUILD</span>
+                <button type="button" data-copy="git clone https://github.com/Noooblien/timecapsule.git && cd timecapsule && go build ./...">
+                  <span data-copy-text>COPY</span>
+                </button>
+              </div>
+              <pre><code>git clone https://github.com/Noooblien/timecapsule.git
+cd timecapsule
+go build ./...</code></pre>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="next-system">
+        <a class="next-system-link" href="/projects/tvos-zenith/" data-cursor="NEXT">
+          <div>
+            <span class="mono">NEXT SYSTEM · 07</span>
+            <div class="next-system-name">tvOS Zenith</div>
+          </div>
+          <span class="next-system-arrow mono" aria-hidden="true">→</span>
+        </a>
+
+        <footer class="site-footer mono">
+          <div class="footer-links">
+            <a href="/#work">← ALL SYSTEMS</a>
+            <a href="https://github.com/Noooblien/timecapsule" target="_blank" rel="noreferrer">GITHUB REPOSITORY ↗</a>
+          </div>
+          <div class="footer-meta">
+            <span>© <span data-year>2026</span> RAHUL SINGH MARASKOLE</span>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <script src="/js/main.js" defer></script>
+  </body>
+</html>

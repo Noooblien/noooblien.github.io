@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MCPGate — Rahul Singh Maraskole</title>
+    <meta
+      name="description"
+      content="MCPGate: Five-layer zero-trust Model Context Protocol security gateway, prompt-injection firewall, dynamic RBAC enforcer, and secret redaction engine in Go."
+    />
+    <meta name="theme-color" content="#060606" />
+    <link rel="canonical" href="https://noooblien.github.io/projects/mcpgate/" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("rsm-mode");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
+          }
+        } catch (e) {}
+        document.documentElement.classList.add("js", "is-ready");
+      })();
+    </script>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body data-project-shader="mcpgate">
+    <canvas id="field-canvas" class="field-canvas" aria-hidden="true"></canvas>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <div class="cursor" id="cursor" aria-hidden="true">
+      <span class="cursor-ring"></span>
+      <span class="cursor-label mono" id="cursor-label"></span>
+    </div>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="chrome-top" id="chrome-top">
+      <a class="wordmark mono" href="/#work" data-cursor="INDEX">← ALL SYSTEMS</a>
+
+      <div class="chrome-telemetry mono" aria-hidden="true">
+        <span>SYS 02 / 07</span>
+        <span class="sep">/</span>
+        <span id="field-coords">X 0.50 · Y 0.50</span>
+      </div>
+
+      <nav class="chrome-nav mono" aria-label="Primary">
+        <a href="/#work">WORK</a>
+        <a href="/#profile">PROFILE</a>
+        <a href="/#contact">CONTACT</a>
+        <button class="mode-btn mono" type="button" id="mode-toggle" aria-label="Invert light and dark mode">
+          INVERT
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="case-hero">
+        <div class="case-kicker-row mono">
+          <span>02 / AI AGENT SECURITY</span>
+          <span data-stars-repo="Noooblien/mcpgate">★ 1</span>
+        </div>
+
+        <h1 class="case-title">MCPGate</h1>
+
+        <p class="case-lede">
+          Five-layer zero-trust Model Context Protocol security gateway, prompt-injection firewall,
+          dynamic RBAC enforcer, and HMAC secret redaction proxy built in Go.
+        </p>
+
+        <div class="case-meta-grid">
+          <div class="case-meta-cell">
+            <span class="mono">LANGUAGE</span>
+            <span class="case-meta-val">Go</span>
+          </div>
+          <div class="case-meta-cell">
+            <span class="mono">TRANSPORT</span>
+            <span class="case-meta-val">JSON-RPC 2.0 / HTTP &amp; SSE</span>
+          </div>
+          <div class="case-meta-cell">
+            <span class="mono">AUDIT</span>
+            <span class="case-meta-val">SHA-256 Rolling Hash Chain</span>
+          </div>
+          <div class="case-meta-cell">
+            <span class="mono">REPOSITORY</span>
+            <span class="case-meta-val">
+              <a href="https://github.com/Noooblien/mcpgate" target="_blank" rel="noreferrer" data-cursor="GITHUB">
+                github.com/Noooblien/mcpgate ↗
+              </a>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <div class="case-body">
+        <section class="case-band">
+          <div class="case-band-label reveal-up">
+            <span class="mono section-kicker">01 / DEFENSE-IN-DEPTH</span>
+            <h2>Five gates before any <em class="serif">tool executes.</em></h2>
+          </div>
+
+          <div class="case-prose reveal-up">
+            <p>
+              Model Context Protocol servers hand autonomous agents direct reach into filesystems,
+              databases, APIs, and internal networks. Without an enforcement boundary, a single
+              prompt injection or mis-scoped role can exfiltrate credentials or trigger destructive
+              actions.
+            </p>
+            <p>
+              <strong>MCPGate</strong> intercepts every JSON-RPC 2.0 <code>tools/call</code> payload
+              at low latency and runs it sequentially through five independent security layers before
+              anything reaches an upstream MCP host.
+            </p>
+
+            <div class="arch-flow" aria-label="MCPGate five-layer defense pipeline">
+              <div class="arch-node">
+                <span class="mono">LAYER 01</span>
+                <strong>Rate Limiting</strong>
+                <span>Per-agent RPM token bucket throttles runaway loops</span>
+              </div>
+              <div class="arch-node">
+                <span class="mono">LAYER 02</span>
+                <strong>Dynamic RBAC</strong>
+                <span>Blocks SSRF (169.254.169.254), path traversal, and destructive ops</span>
+              </div>
+              <div class="arch-node">
+                <span class="mono">LAYER 03</span>
+                <strong>Injection Firewall</strong>
+                <span>Strips invisible Unicode, decodes Base64 payloads, sets honeytoken traps</span>
+              </div>
+              <div class="arch-node">
+                <span class="mono">LAYER 04</span>
+                <strong>Secret Redactor</strong>
+                <span>Scans API keys, PEM blocks, JWTs, Luhn cards &amp; SSNs with HMAC pseudonyms</span>
+              </div>
+              <div class="arch-node">
+                <span class="mono">LAYER 05</span>
+                <strong>Audit Ledger</strong>
+                <span>Append-only SHA-256 rolling digest chain for tamper-evident verification</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-band">
+          <div class="case-band-label reveal-up">
+            <span class="mono section-kicker">02 / CORE CAPABILITIES</span>
+            <h2>Zero-trust <em class="serif">enforcement.</em></h2>
+          </div>
+
+          <ul class="spec-ledger reveal-up">
+            <li>
+              <span class="mono spec-num">01</span>
+              <strong>Transparent HTTP &amp; SSE Proxy</strong>
+              <p>Runs on port <code>8089</code> in front of any upstream MCP server while exposing real-time <code>/health</code> and <code>/metrics</code> endpoints.</p>
+            </li>
+            <li>
+              <span class="mono spec-num">02</span>
+              <strong>Obfuscation-Aware Firewall</strong>
+              <p>Detects direct override attempts, strips zero-width invisible Unicode tricks, decodes Base64-hidden injections, and plants honeytoken leak traps.</p>
+            </li>
+            <li>
+              <span class="mono spec-num">03</span>
+              <strong>Deterministic Secret Pseudonymization</strong>
+              <p>Intercepts OpenAI, Anthropic, AWS, and GitHub tokens, PEM private keys, JWT signatures, credit cards, and SSNs using HMAC-derived redaction.</p>
+            </li>
+            <li>
+              <span class="mono spec-num">04</span>
+              <strong>Strict Cryptographic Audit</strong>
+              <p>Every allow/deny decision is sealed into an append-only SHA-256 hash chain verifiable offline via <code>mcpgate audit -strict</code>.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="case-band">
+          <div class="case-band-label reveal-up">
+            <span class="mono section-kicker">03 / CLI USAGE</span>
+            <h2>Serve, inspect, and <em class="serif">audit.</em></h2>
+          </div>
+
+          <div class="cmd-stack reveal-up">
+            <div class="cmd-row">
+              <div class="cmd-row-head">
+                <span class="mono">01 / START HTTP &amp; SSE REVERSE PROXY</span>
+                <button type="button" data-copy="mcpgate serve --port 8089 --upstream http://localhost:8080">
+                  <span data-copy-text>COPY</span>
+                </button>
+              </div>
+              <pre><code>mcpgate serve --port 8089 --upstream http://localhost:8080</code></pre>
+            </div>
+
+            <div class="cmd-row">
+              <div class="cmd-row-head">
+                <span class="mono">02 / INSPECT &amp; PREVIEW SECRET REDACTION</span>
+                <button type="button" data-copy='mcpgate inspect -agent agent_1 -role standard -tool read_file -args "{\"token\": \"sk-12345678901234567890123456789012\"}"'>
+                  <span data-copy-text>COPY</span>
+                </button>
+              </div>
+              <pre><code>mcpgate inspect -agent agent_1 -role standard -tool read_file \
+  -args '{"token": "sk-12345678901234567890123456789012"}'</code></pre>
+            </div>
+
+            <div class="cmd-row">
+              <div class="cmd-row-head">
+                <span class="mono">03 / VERIFY AUDIT CHAIN &amp; TELEMETRY</span>
+                <button type="button" data-copy="mcpgate audit -strict">
+                  <span data-copy-text>COPY</span>
+                </button>
+              </div>
+              <pre><code>mcpgate audit -strict
+curl http://localhost:8089/metrics</code></pre>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="next-system">
+        <a class="next-system-link" href="/projects/agentad/" data-cursor="NEXT">
+          <div>
+            <span class="mono">NEXT SYSTEM · 03</span>
+            <div class="next-system-name">AgentAd</div>
+          </div>
+          <span class="next-system-arrow mono" aria-hidden="true">→</span>
+        </a>
+
+        <footer class="site-footer mono">
+          <div class="footer-links">
+            <a href="/#work">← ALL SYSTEMS</a>
+            <a href="https://github.com/Noooblien/mcpgate" target="_blank" rel="noreferrer">GITHUB REPOSITORY ↗</a>
+          </div>
+          <div class="footer-meta">
+            <span>© <span data-year>2026</span> RAHUL SINGH MARASKOLE</span>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <script src="/js/main.js" defer></script>
+  </body>
+</html>

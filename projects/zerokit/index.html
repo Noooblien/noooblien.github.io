@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ZeroKit — Rahul Singh Maraskole</title>
+    <meta
+      name="description"
+      content="ZeroKit: A suite of free web tools and browser games that work without an account. Zero signup. Zero paywall. Zero limits."
+    />
+    <meta name="theme-color" content="#060606" />
+    <link rel="canonical" href="https://noooblien.github.io/projects/zerokit/" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("rsm-mode");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
+          }
+        } catch (e) {}
+        document.documentElement.classList.add("js", "is-ready");
+      })();
+    </script>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body data-project-shader="zerokit">
+    <canvas id="field-canvas" class="field-canvas" aria-hidden="true"></canvas>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <div class="cursor" id="cursor" aria-hidden="true">
+      <span class="cursor-ring"></span>
+      <span class="cursor-label mono" id="cursor-label"></span>
+    </div>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="chrome-top" id="chrome-top">
+      <a class="wordmark mono" href="/#work" data-cursor="INDEX">← ALL SYSTEMS</a>
+
+      <div class="chrome-telemetry mono" aria-hidden="true">
+        <span>SYS 04 / 07</span>
+        <span class="sep">/</span>
+        <span id="field-coords">X 0.50 · Y 0.50</span>
+      </div>
+
+      <nav class="chrome-nav mono" aria-label="Primary">
+        <a href="/#work">WORK</a>
+        <a href="/#profile">PROFILE</a>
+        <a href="/#contact">CONTACT</a>
+        <button class="mode-btn mono" type="button" id="mode-toggle" aria-label="Invert light and dark mode">
+          INVERT
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="case-hero">
+        <div class="case-kicker-row mono">
+          <span>04 / WEB TOOLS &amp; BROWSER ARCADE</span>
+          <span>5 BUILT · 1 LIVE</span>
+        </div>
+
+        <h1 class="case-title">ZeroKit</h1>
+
+        <p class="case-lede">
+          A suite of free web tools and browser games that work without an account. Zero signup.
+          Zero paywall. Zero limits.
+        </p>
+
+        <div class="case-actions">
+          <a
+            class="case-cta mono"
+            href="https://games.zerokit.click"
+            target="_blank"
+            rel="noreferrer"
+            data-cursor="PLAY"
+          >
+            <span>PLAY ZEROKIT GAMES</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="case-meta-grid">
+          <div class="case-meta-cell">
+            <span class="mono">LIVE PRODUCT</span>
+            <span class="case-meta-val">
+              <a href="https://games.zerokit.click" target="_blank" rel="noreferrer" data-cursor="PLAY">
+                games.zerokit.click ↗
+              </a>
+            </span>
+          </div>
+          <div class="case-meta-cell">
+            <span class="mono">SUITE STATUS</span>
+            <span class="case-meta-val">1 Live · 4 Built, Launching Soon</span>
+          </div>
+          <div class="case-meta-cell">
+            <span class="mono">STACK</span>
+            <span class="case-meta-val">React 19 · Next.js 16 · TypeScript</span>
+          </div>
+          <div class="case-meta-cell">
+            <span class="mono">ACCESS MODEL</span>
+            <span class="case-meta-val">No Account Needed</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="case-body">
+        <section class="case-band">
+          <div class="case-band-label reveal-up">
+            <span class="mono section-kicker">01 / PRODUCT SUITE</span>
+            <h2>Five everyday tools, <em class="serif">zero</em> account walls.</h2>
+          </div>
+
+          <div class="case-prose reveal-up">
+            <p>
+              <strong>ZeroKit</strong> brings everyday utilities and browser games under one shared
+              monochrome brand and cross-product navigation menu. Every app opens directly into the
+              work with no login screen and no paywall.
+            </p>
+            <p>
+              <strong>ZeroKit Games</strong> is live today at
+              <a href="https://games.zerokit.click" target="_blank" rel="noreferrer">games.zerokit.click</a>.
+              Four companion products (PDF, QR, Links, and Convert) are built and
+              preparing for public launch.
+            </p>
+
+            <table class="metric-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Status</th>
+                  <th>What It Does</th>
+                  <th>Stack</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <a href="https://games.zerokit.click" target="_blank" rel="noreferrer" data-cursor="PLAY">
+                      <strong>ZeroKit Games ↗</strong>
+                    </a>
+                  </td>
+                  <td><span class="status-tag is-live mono">LIVE</span></td>
+                  <td>Free browser arcade with 8 games and peer-to-peer rooms.</td>
+                  <td>React 19, TypeScript, Vite, PeerJS</td>
+                </tr>
+                <tr>
+                  <td><strong>ZeroKit PDF</strong></td>
+                  <td><span class="status-tag mono">BUILT · LAUNCHING SOON</span></td>
+                  <td>Merge, split, edit, sign, organize, compress, watermark, images to/from PDF, and metadata. Processed in the browser with no file upload.</td>
+                  <td>React 19, TypeScript, Vite, pdf-lib, PDF.js, JSZip</td>
+                </tr>
+                <tr>
+                  <td><strong>ZeroKit QR</strong></td>
+                  <td><span class="status-tag mono">BUILT · LAUNCHING SOON</span></td>
+                  <td>QR codes for URLs, Wi-Fi, contacts, WhatsApp, and events with logos, frames, gradients, and PNG/SVG/PDF export. Drafts and history stay in browser storage.</td>
+                  <td>React 19, TypeScript, Vite, qrcode, jsPDF</td>
+                </tr>
+                <tr>
+                  <td><strong>ZeroKit Links</strong></td>
+                  <td><span class="status-tag mono">BUILT · LAUNCHING SOON</span></td>
+                  <td>URL shortener with custom aliases, password protection, expiry, click limits, QR codes, click analytics, and CSV export.</td>
+                  <td>Next.js 16, React 19, TypeScript, Tailwind CSS 4, Postgres</td>
+                </tr>
+                <tr>
+                  <td><strong>ZeroKit Convert</strong></td>
+                  <td><span class="status-tag mono">BUILT · LAUNCHING SOON</span></td>
+                  <td>Converts images, documents, data files, audio/video, and archives. Audio and video can convert in the browser, with nothing kept on the server between requests.</td>
+                  <td>Next.js 16, React 19, TypeScript, sharp, FFmpeg WASM, pdf-lib</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="case-band">
+          <div class="case-band-label reveal-up">
+            <span class="mono section-kicker">02 / LIVE ARCADE</span>
+            <h2>Eight browser games <em class="serif">live now.</em></h2>
+          </div>
+
+          <ul class="spec-ledger reveal-up">
+            <li>
+              <span class="mono spec-num">01</span>
+              <strong>
+                <a href="https://games.zerokit.click/human-check" target="_blank" rel="noreferrer" data-cursor="PLAY">
+                  Human Check ↗
+                </a>
+              </strong>
+              <p>100-level anti-bot gauntlet built right in the browser.</p>
+            </li>
+            <li>
+              <span class="mono spec-num">02</span>
+              <strong>
+                <a href="https://games.zerokit.click/doodle-guess" target="_blank" rel="noreferrer" data-cursor="PLAY">
+                  Doodle Guess ↗
+                </a>
+              </strong>
+              <p>Draw and guess against a client-side SketchBot, plus local pass-and-play.</p>
+            </li>
+            <li>
+              <span class="mono spec-num">03</span>
+              <strong>
+                <a href="https://games.zerokit.click/trail-capture" target="_blank" rel="noreferrer" data-cursor="PLAY">
+                  Trail Capture ↗
+                </a>
+              </strong>
+              <p>Fast territory-capture arcade arena.</p>
+            </li>
+            <li>
+              <span class="mono spec-num">04</span>
+              <strong>
+                <a href="https://games.zerokit.click/trolley-chaos" target="_blank" rel="noreferrer" data-cursor="PLAY">
+                  Trolley Chaos ↗
+                </a>
+              </strong>
+              <p>55 absurd moral dilemmas with rapid-fire choices.</p>
+            </li>
+            <li>
+              <span class="mono spec-num">05</span>
+              <strong>
+                <a href="https://games.zerokit.click/word-bomb" target="_blank" rel="noreferrer" data-cursor="PLAY">
+                  Word Bomb ↗
+                </a>
+              </strong>
+              <p>Word-chain survival against bots or friends via PeerJS invite links.</p>
+            </li>
+            <li>
+              <span class="mono spec-num">06</span>
+              <strong>
+                <a href="https://games.zerokit.click/odd-one-out" target="_blank" rel="noreferrer" data-cursor="PLAY">
+                  Odd One Out ↗
+                </a>
+              </strong>
+              <p>Social deduction party game ready to launch in seconds.</p>
+            </li>
+            <li>
+              <span class="mono spec-num">07</span>
+              <strong>
+                <a href="https://games.zerokit.click/bumper-smash" target="_blank" rel="noreferrer" data-cursor="PLAY">
+                  Bumper Smash ↗
+                </a>
+              </strong>
+              <p>Top-down sumo physics arena.</p>
+            </li>
+            <li>
+              <span class="mono spec-num">08</span>
+              <strong>
+                <a href="https://games.zerokit.click/exact-slice" target="_blank" rel="noreferrer" data-cursor="PLAY">
+                  Exact Slice ↗
+                </a>
+              </strong>
+              <p>Precision puzzle game challenging you to slice shapes to exact ratios.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="case-band">
+          <div class="case-band-label reveal-up">
+            <span class="mono section-kicker">03 / DESIGN PRINCIPLES</span>
+            <h2>Built around <em class="serif">practical</em> speed.</h2>
+          </div>
+
+          <ul class="spec-ledger reveal-up">
+            <li>
+              <span class="mono spec-num">01</span>
+              <strong>No Account Required</strong>
+              <p>Every product in the ZeroKit suite opens straight into use with no signup forms or subscription walls.</p>
+            </li>
+            <li>
+              <span class="mono spec-num">02</span>
+              <strong>Browser-First Processing</strong>
+              <p>ZeroKit PDF and ZeroKit QR run directly in the browser without uploading files. ZeroKit Convert runs audio/video conversions via FFmpeg WebAssembly and keeps nothing on the server between requests.</p>
+            </li>
+            <li>
+              <span class="mono spec-num">03</span>
+              <strong>Peer-to-Peer Invite Rooms</strong>
+              <p>Multiplayer sessions in ZeroKit Games connect players directly through PeerJS invite links without requiring accounts.</p>
+            </li>
+            <li>
+              <span class="mono spec-num">04</span>
+              <strong>Unified Monochrome Suite</strong>
+              <p>All five products share one restrained monochrome identity and cross-product switcher so moving between tools feels cohesive.</p>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="next-system">
+        <a class="next-system-link" href="/projects/infinite-os/" data-cursor="NEXT">
+          <div>
+            <span class="mono">NEXT SYSTEM · 05</span>
+            <div class="next-system-name">Infinite OS</div>
+          </div>
+          <span class="next-system-arrow mono" aria-hidden="true">→</span>
+        </a>
+
+        <footer class="site-footer mono">
+          <div class="footer-links">
+            <a href="/#work">← ALL SYSTEMS</a>
+            <a href="https://games.zerokit.click" target="_blank" rel="noreferrer">PLAY ZEROKIT GAMES ↗</a>
+          </div>
+          <div class="footer-meta">
+            <span>© <span data-year>2026</span> RAHUL SINGH MARASKOLE</span>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <script src="/js/main.js" defer></script>
+  </body>
+</html>

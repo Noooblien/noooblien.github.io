@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>tvOS Zenith — Rahul Singh Maraskole</title>
+    <meta
+      name="description"
+      content="tvOS Zenith: Air-gapped Apple TV aesthetic Android TV launcher running under 18 MB RAM at a locked 60 FPS on legacy 1–2 GB AOSP hardware."
+    />
+    <meta name="theme-color" content="#060606" />
+    <link rel="canonical" href="https://noooblien.github.io/projects/tvos-zenith/" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("rsm-mode");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
+          }
+        } catch (e) {}
+        document.documentElement.classList.add("js", "is-ready");
+      })();
+    </script>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body data-project-shader="zenith">
+    <canvas id="field-canvas" class="field-canvas" aria-hidden="true"></canvas>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <div class="cursor" id="cursor" aria-hidden="true">
+      <span class="cursor-ring"></span>
+      <span class="cursor-label mono" id="cursor-label"></span>
+    </div>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="chrome-top" id="chrome-top">
+      <a class="wordmark mono" href="/#work" data-cursor="INDEX">← ALL SYSTEMS</a>
+
+      <div class="chrome-telemetry mono" aria-hidden="true">
+        <span>SYS 07 / 07</span>
+        <span class="sep">/</span>
+        <span id="field-coords">X 0.50 · Y 0.50</span>
+      </div>
+
+      <nav class="chrome-nav mono" aria-label="Primary">
+        <a href="/#work">WORK</a>
+        <a href="/#profile">PROFILE</a>
+        <a href="/#contact">CONTACT</a>
+        <button class="mode-btn mono" type="button" id="mode-toggle" aria-label="Invert light and dark mode">
+          INVERT
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="case-hero">
+        <div class="case-kicker-row mono">
+          <span>07 / EMBEDDED ANDROID TV</span>
+          <span data-stars-repo="Noooblien/tvos-zenith">★ 0</span>
+        </div>
+
+        <h1 class="case-title">tvOS Zenith</h1>
+
+        <p class="case-lede">
+          Air-gapped Apple TV aesthetic Leanback launcher engineered for legacy 1–2 GB RAM Android
+          TVs: 16.4 MB idle RAM, locked 60 FPS navigation, zero telemetry.
+        </p>
+
+        <div class="case-meta-grid">
+          <div class="case-meta-cell">
+            <span class="mono">LANGUAGE</span>
+            <span class="case-meta-val">Kotlin / Android AOSP</span>
+          </div>
+          <div class="case-meta-cell">
+            <span class="mono">FOOTPRINT</span>
+            <span class="case-meta-val">16.4 MB PSS · 2.4 MB APK</span>
+          </div>
+          <div class="case-meta-cell">
+            <span class="mono">SECURITY</span>
+            <span class="case-meta-val">Air-Gapped · OWASP Verified</span>
+          </div>
+          <div class="case-meta-cell">
+            <span class="mono">REPOSITORY</span>
+            <span class="case-meta-val">
+              <a href="https://github.com/Noooblien/tvos-zenith" target="_blank" rel="noreferrer" data-cursor="GITHUB">
+                github.com/Noooblien/tvos-zenith ↗
+              </a>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <div class="case-body">
+        <section class="case-band">
+          <div class="case-band-label reveal-up">
+            <span class="mono section-kicker">01 / BENCHMARKS</span>
+            <h2>96% less memory on <em class="serif">ten-year-old silicon.</em></h2>
+          </div>
+
+          <div class="case-prose reveal-up">
+            <p>
+              Stock Android TV and Google TV launchers waste 350–500 MB of RAM on ad web-views and
+              recommendation scrapers, causing 18–25 FPS D-pad stutter and forcing the Low Memory
+              Killer to evict active streaming apps on 1–2 GB Amlogic, MediaTek, and Rockchip boxes.
+            </p>
+            <p>
+              <strong>tvOS Zenith</strong> strips out every ad daemon and telemetry ping while
+              delivering a deep obsidian frosted dock, rounded squircle cards, and locked 60 FPS
+              focus choreography on an Amlogic S905 quad-core with 1 GB RAM.
+            </p>
+
+            <table class="metric-table">
+              <thead>
+                <tr>
+                  <th>Metric (Amlogic S905, 1 GB RAM)</th>
+                  <th>Stock Google TV</th>
+                  <th>tvOS Zenith</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Idle PSS RAM Usage</td>
+                  <td>412 MB</td>
+                  <td><strong>16.4 MB (96% less)</strong></td>
+                </tr>
+                <tr>
+                  <td>Cold Boot Latency</td>
+                  <td>4,850 ms</td>
+                  <td><strong>114 ms (42x faster)</strong></td>
+                </tr>
+                <tr>
+                  <td>D-Pad Focus Frame Rate</td>
+                  <td>22 FPS (stuttering)</td>
+                  <td><strong>60 FPS locked</strong></td>
+                </tr>
+                <tr>
+                  <td>Ad / Tracker SDKs</td>
+                  <td>8–14 active SDKs</td>
+                  <td><strong>0 (Air-gapped)</strong></td>
+                </tr>
+                <tr>
+                  <td>Network Pings on Boot</td>
+                  <td>38 telemetry requests</td>
+                  <td><strong>0 (100% offline)</strong></td>
+                </tr>
+                <tr>
+                  <td>APK Binary Size</td>
+                  <td>48.2 MB</td>
+                  <td><strong>2.4 MB</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="case-band">
+          <div class="case-band-label reveal-up">
+            <span class="mono section-kicker">02 / ENGINEERING FOCUS</span>
+            <h2>Crafted for <em class="serif">zero-bloat</em> living rooms.</h2>
+          </div>
+
+          <ul class="spec-ledger reveal-up">
+            <li>
+              <span class="mono spec-num">01</span>
+              <strong>Sub-18 MB Memory Ceiling</strong>
+              <p>Eliminates background WebViews and ad caches so active streaming apps stay resident in RAM without LMK evictions.</p>
+            </li>
+            <li>
+              <span class="mono spec-num">02</span>
+              <strong>Locked 60 FPS D-Pad Focus</strong>
+              <p>Hardware-conscious Leanback rendering keeps Mali-450 and Mali-T720 GPUs fluid under rapid remote navigation.</p>
+            </li>
+            <li>
+              <span class="mono spec-num">03</span>
+              <strong>Air-Gapped Privacy &amp; OWASP IPC</strong>
+              <p>Zero outbound network traffic on boot, zero tracking SDKs, and OWASP Mobile Top 10 hardened inter-process boundaries.</p>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="next-system">
+        <a class="next-system-link" href="/projects/agentvcr/" data-cursor="NEXT">
+          <div>
+            <span class="mono">NEXT SYSTEM · 01</span>
+            <div class="next-system-name">AgentVCR</div>
+          </div>
+          <span class="next-system-arrow mono" aria-hidden="true">→</span>
+        </a>
+
+        <footer class="site-footer mono">
+          <div class="footer-links">
+            <a href="/#work">← ALL SYSTEMS</a>
+            <a href="https://github.com/Noooblien/tvos-zenith" target="_blank" rel="noreferrer">GITHUB REPOSITORY ↗</a>
+          </div>
+          <div class="footer-meta">
+            <span>© <span data-year>2026</span> RAHUL SINGH MARASKOLE</span>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <script src="/js/main.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AgentVCR — Rahul Singh Maraskole</title>
+    <meta
+      name="description"
+      content="AgentVCR: Deterministic time-travel flight recorder, zero-dependency replay engine, and MCP hypervisor for autonomous AI agents in Go."
+    />
+    <meta name="theme-color" content="#060606" />
+    <link rel="canonical" href="https://noooblien.github.io/projects/agentvcr/" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("rsm-mode");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
+          }
+        } catch (e) {}
+        document.documentElement.classList.add("js", "is-ready");
+      })();
+    </script>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body data-project-shader="agentvcr">
+    <canvas id="field-canvas" class="field-canvas" aria-hidden="true"></canvas>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <div class="cursor" id="cursor" aria-hidden="true">
+      <span class="cursor-ring"></span>
+      <span class="cursor-label mono" id="cursor-label"></span>
+    </div>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="chrome-top" id="chrome-top">
+      <a class="wordmark mono" href="/#work" data-cursor="INDEX">← ALL SYSTEMS</a>
+
+      <div class="chrome-telemetry mono" aria-hidden="true">
+        <span>SYS 01 / 07</span>
+        <span class="sep">/</span>
+        <span id="field-coords">X 0.50 · Y 0.50</span>
+      </div>
+
+      <nav class="chrome-nav mono" aria-label="Primary">
+        <a href="/#work">WORK</a>
+        <a href="/#profile">PROFILE</a>
+        <a href="/#contact">CONTACT</a>
+        <button class="mode-btn mono" type="button" id="mode-toggle" aria-label="Invert light and dark mode">
+          INVERT
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="case-hero">
+        <div class="case-kicker-row mono">
+          <span>01 / AI AGENT INFRASTRUCTURE</span>
+          <span data-stars-repo="Noooblien/agentvcr">★ 2</span>
+        </div>
+
+        <h1 class="case-title">AgentVCR</h1>
+
+        <p class="case-lede">
+          Deterministic flight recorder, zero-dependency replay engine, and Model Context Protocol
+          (MCP) hypervisor for autonomous AI agents.
+        </p>
+
+        <div class="case-meta-grid">
+          <div class="case-meta-cell">
+            <span class="mono">LANGUAGE</span>
+            <span class="case-meta-val">Go</span>
+          </div>
+          <div class="case-meta-cell">
+            <span class="mono">DISCIPLINE</span>
+            <span class="case-meta-val">Agent Observability &amp; Replay</span>
+          </div>
+          <div class="case-meta-cell">
+            <span class="mono">LICENSE</span>
+            <span class="case-meta-val">MIT Open Source</span>
+          </div>
+          <div class="case-meta-cell">
+            <span class="mono">REPOSITORY</span>
+            <span class="case-meta-val">
+              <a href="https://github.com/Noooblien/agentvcr" target="_blank" rel="noreferrer" data-cursor="GITHUB">
+                github.com/Noooblien/agentvcr ↗
+              </a>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <div class="case-body">
+        <section class="case-band">
+          <div class="case-band-label reveal-up">
+            <span class="mono section-kicker">01 / PROBLEM &amp; ARCHITECTURE</span>
+            <h2>Deterministic replay for <em class="serif">stochastic</em> runs.</h2>
+          </div>
+
+          <div class="case-prose reveal-up">
+            <p>
+              When an autonomous agent fails midway through a 50-step trajectory, hallucinating a
+              tool parameter or corrupting state at step 23, engineers are normally left with an
+              un-reproducible wall of logs.
+            </p>
+            <p>
+              <strong>AgentVCR</strong> sits transparently between any agent runtime (LangGraph,
+              AutoGen, OpenBot, or raw SDKs) and upstream LLM or tool endpoints. Every prompt,
+              completion, and tool invocation is captured with monotonic timestamps and payload
+              checksums into <code>.vcr.json</code> trace files, making exact step-level time-travel
+              branching possible.
+            </p>
+
+            <div class="arch-flow" aria-label="AgentVCR execution pipeline">
+              <div class="arch-node">
+                <span class="mono">STAGE 01</span>
+                <strong>Agent Runtime</strong>
+                <span>Points SDK <code>base_url</code> to local proxy with zero code changes</span>
+              </div>
+              <div class="arch-node">
+                <span class="mono">STAGE 02</span>
+                <strong>VCR Proxy (:8088)</strong>
+                <span>Forwards live traffic to OpenAI, Anthropic, or Ollama while hashing payloads</span>
+              </div>
+              <div class="arch-node">
+                <span class="mono">STAGE 03</span>
+                <strong>Trace Store</strong>
+                <span>Appends ordered events and checksums to <code>.vcr_traces/*.vcr.json</code></span>
+              </div>
+              <div class="arch-node">
+                <span class="mono">STAGE 04</span>
+                <strong>Fork &amp; Sentry</strong>
+                <span>Branches execution at step N and checks loops, token spikes, and TLA+ invariants</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-band">
+          <div class="case-band-label reveal-up">
+            <span class="mono section-kicker">02 / CORE CAPABILITIES</span>
+            <h2>Built for zero-friction <em class="serif">debugging.</em></h2>
+          </div>
+
+          <ul class="spec-ledger reveal-up">
+            <li>
+              <span class="mono spec-num">01</span>
+              <strong>Transparent Low-Overhead Proxy</strong>
+              <p>Requires zero instrumentation in agent code. Point any OpenAI-compatible SDK <code>base_url</code> to <code>http://localhost:8088/v1</code>.</p>
+            </li>
+            <li>
+              <span class="mono spec-num">02</span>
+              <strong>Deterministic Recording</strong>
+              <p>Captures prompt tokens, completions, tool arguments, and upstream responses with monotonic timestamps and payload hashing.</p>
+            </li>
+            <li>
+              <span class="mono spec-num">03</span>
+              <strong>Step-N Time-Travel Forking</strong>
+              <p>Branch past trajectories from any step N, mutate prompts or mock tool responses, and re-run without paying to replay steps 1 through N-1.</p>
+            </li>
+            <li>
+              <span class="mono spec-num">04</span>
+              <strong>Anomaly Sentry &amp; Circuit Breaker</strong>
+              <p>Detects infinite tool loops, token velocity spikes, and latency outliers in real time, exporting Mermaid trace graphs for post-mortems.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="case-band">
+          <div class="case-band-label reveal-up">
+            <span class="mono section-kicker">03 / QUICKSTART</span>
+            <h2>Record, inspect, and <em class="serif">fork.</em></h2>
+          </div>
+
+          <div class="cmd-stack reveal-up">
+            <div class="cmd-row">
+              <div class="cmd-row-head">
+                <span class="mono">01 / BUILD FROM SOURCE</span>
+                <button type="button" data-copy="git clone https://github.com/Noooblien/agentvcr.git && cd agentvcr && go build -o bin/agentvcr ./cmd/agentvcr">
+                  <span data-copy-text>COPY</span>
+                </button>
+              </div>
+              <pre><code>git clone https://github.com/Noooblien/agentvcr.git
+cd agentvcr
+go build -o bin/agentvcr ./cmd/agentvcr</code></pre>
+            </div>
+
+            <div class="cmd-row">
+              <div class="cmd-row-head">
+                <span class="mono">02 / START FLIGHT RECORDER</span>
+                <button type="button" data-copy="./bin/agentvcr record --port 8088 --target https://api.openai.com">
+                  <span data-copy-text>COPY</span>
+                </button>
+              </div>
+              <pre><code>./bin/agentvcr record --port 8088 --target https://api.openai.com</code></pre>
+            </div>
+
+            <div class="cmd-row">
+              <div class="cmd-row-head">
+                <span class="mono">03 / INSPECT &amp; FORK TRAJECTORY</span>
+                <button type="button" data-copy="./bin/agentvcr fork -id trace_1760800000 -step 5">
+                  <span data-copy-text>COPY</span>
+                </button>
+              </div>
+              <pre><code>./bin/agentvcr view -id trace_1760800000
+./bin/agentvcr fork -id trace_1760800000 -step 5
+./bin/agentvcr sentry -id trace_1760800000 --mermaid</code></pre>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="next-system">
+        <a class="next-system-link" href="/projects/mcpgate/" data-cursor="NEXT">
+          <div>
+            <span class="mono">NEXT SYSTEM · 02</span>
+            <div class="next-system-name">MCPGate</div>
+          </div>
+          <span class="next-system-arrow mono" aria-hidden="true">→</span>
+        </a>
+
+        <footer class="site-footer mono">
+          <div class="footer-links">
+            <a href="/#work">← ALL SYSTEMS</a>
+            <a href="https://github.com/Noooblien/agentvcr" target="_blank" rel="noreferrer">GITHUB REPOSITORY ↗</a>
+          </div>
+          <div class="footer-meta">
+            <span>© <span data-year>2026</span> RAHUL SINGH MARASKOLE</span>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <script src="/js/main.js" defer></script>
+  </body>
+</html>

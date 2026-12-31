@@ -3,78 +3,532 @@
   root.classList.add("js");
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  /* 1. Year & Live IST Clock */
+  /* =========================================================================
+     1. YEAR & HEADER SCROLL STATE
+     ========================================================================= */
   const yearEl = document.querySelector("[data-year]");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  const clockEl = document.getElementById("ist-clock");
-  if (clockEl) {
-    const fmt = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Kolkata",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: false,
-    });
-    const tick = () => {
-      clockEl.textContent = `IST ${fmt.format(new Date())}`;
+  const chromeTop = document.getElementById("chrome-top");
+  const updateChrome = () => {
+    if (!chromeTop) return;
+    chromeTop.classList.toggle("is-scrolled", window.scrollY > 36);
+  };
+  updateChrome();
+  window.addEventListener("scroll", updateChrome, { passive: true });
+
+  /* =========================================================================
+     2. BRIEF OPENING CURTAIN (000 -> 100)
+     ========================================================================= */
+  const preloader = document.getElementById("preloader");
+  const preloaderCount = document.getElementById("preloader-count");
+
+  const finishIntro = () => {
+    root.classList.add("is-ready");
+    if (preloader) preloader.classList.add("is-done");
+  };
+
+  if (reduceMotion || !preloader || !preloaderCount) {
+    finishIntro();
+  } else {
+    const start = performance.now();
+    const duration = 560;
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = Math.round(eased * 100);
+      preloaderCount.textContent = String(val).padStart(3, "0");
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        window.setTimeout(finishIntro, 90);
+      }
     };
-    tick();
-    window.setInterval(tick, 1000);
+    requestAnimationFrame(step);
   }
 
-  /* 2. Reading Progress Bar */
-  const progressEl = document.getElementById("scroll-progress");
-  if (progressEl) {
-    const updateScroll = () => {
-      const h = document.documentElement;
-      const max = h.scrollHeight - h.clientHeight;
-      const pct = max > 0 ? Math.min(100, Math.max(0, (h.scrollTop / max) * 100)) : 0;
-      progressEl.style.width = `${pct.toFixed(2)}%`;
-    };
-    updateScroll();
-    window.addEventListener("scroll", updateScroll, { passive: true });
-    window.addEventListener("resize", updateScroll, { passive: true });
-  }
-
-  /* 3. Theme Toggle (Dark Obsidian / Light Blueprint Paper) */
-  const themeBtn = document.getElementById("theme-toggle");
+  /* =========================================================================
+     3. MONOCHROME INVERT TOGGLE (OBSIDIAN DARK <-> GRAPHITE PAPER)
+     ========================================================================= */
+  const modeBtn = document.getElementById("mode-toggle");
   const themeMeta = document.querySelector('meta[name="theme-color"]');
 
-  const setTheme = (theme, persist = true) => {
+  const shaderState = {
+    invert: root.getAttribute("data-theme") === "light" ? 1 : 0,
+    targetInvert: root.getAttribute("data-theme") === "light" ? 1 : 0,
+    freq: 1.0,
+    targetFreq: 1.0,
+    warp: 1.0,
+    targetWarp: 1.0,
+    lines: 26.0,
+    targetLines: 26.0,
+    mouseX: 0.5,
+    mouseY: 0.5,
+    targetMouseX: 0.5,
+    targetMouseY: 0.5,
+    vel: 0,
+    scroll: 0,
+  };
+
+  const applyTheme = (theme, persist = true) => {
     root.setAttribute("data-theme", theme);
-    if (themeMeta) themeMeta.setAttribute("content", theme === "light" ? "#F4F2EC" : "#09090B");
+    shaderState.targetInvert = theme === "light" ? 1 : 0;
+    if (themeMeta) themeMeta.setAttribute("content", theme === "light" ? "#F1EFE9" : "#060606");
     if (persist) {
       try {
-        localStorage.setItem("rsm-theme", theme);
-      } catch (_err) {}
+        localStorage.setItem("rsm-mode", theme);
+      } catch (_e) {}
     }
   };
 
-  if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
+  if (modeBtn) {
+    modeBtn.addEventListener("click", () => {
       const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-      setTheme(next, true);
-      showToast(`Theme switched to ${next === "light" ? "Blueprint Light" : "Obsidian Dark"}`);
+      applyTheme(next, true);
     });
   }
 
-  /* 4. Toast Notification */
-  const toastEl = document.getElementById("toast");
-  let toastTimer = null;
-  function showToast(msg) {
-    if (!toastEl) return;
-    toastEl.textContent = msg;
-    toastEl.hidden = false;
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => {
-      toastEl.hidden = true;
-    }, 2200);
+  /* =========================================================================
+     4. REAL-TIME WEBGL GENERATIVE TOPOGRAPHIC SHADER (WITH 2D CANVAS FALLBACK)
+     ========================================================================= */
+  const canvas = document.getElementById("field-canvas");
+  const coordsEl = document.getElementById("field-coords");
+
+  const SHADER_PRESETS = {
+    default: { freq: 1.0, warp: 1.0, lines: 26.0 },
+    agentvcr: { freq: 1.25, warp: 0.9, lines: 32.0 },
+    mcpgate: { freq: 0.85, warp: 0.62, lines: 36.0 },
+    agentad: { freq: 1.42, warp: 1.18, lines: 30.0 },
+    zerokit: { freq: 1.08, warp: 0.78, lines: 24.0 },
+    infinite: { freq: 1.18, warp: 1.35, lines: 28.0 },
+    timecapsule: { freq: 0.78, warp: 1.15, lines: 34.0 },
+    zenith: { freq: 0.9, warp: 0.55, lines: 20.0 },
+  };
+
+  const pageShader = document.body.getAttribute("data-project-shader") || "default";
+  const initialPreset = SHADER_PRESETS[pageShader] || SHADER_PRESETS.default;
+  shaderState.freq = initialPreset.freq;
+  shaderState.targetFreq = initialPreset.freq;
+  shaderState.warp = initialPreset.warp;
+  shaderState.targetWarp = initialPreset.warp;
+  shaderState.lines = initialPreset.lines;
+  shaderState.targetLines = initialPreset.lines;
+
+  const setPreset = (name) => {
+    const p = SHADER_PRESETS[name] || SHADER_PRESETS[pageShader] || SHADER_PRESETS.default;
+    shaderState.targetFreq = p.freq;
+    shaderState.targetWarp = p.warp;
+    shaderState.targetLines = p.lines;
+  };
+
+  if (canvas) {
+    const gl =
+      canvas.getContext("webgl", { antialias: true, alpha: false, powerPreference: "high-performance" }) ||
+      canvas.getContext("experimental-webgl");
+
+    const initWebGL = (ctx) => {
+      ctx.getExtension("OES_standard_derivatives");
+
+      const vertSrc = `
+        attribute vec2 a_pos;
+        void main() {
+          gl_Position = vec4(a_pos, 0.0, 1.0);
+        }
+      `;
+
+      const fragSrc = `
+        #ifdef GL_OES_standard_derivatives
+        #extension GL_OES_standard_derivatives : enable
+        #endif
+        precision highp float;
+
+        uniform vec2 u_res;
+        uniform float u_time;
+        uniform vec2 u_mouse;
+        uniform float u_vel;
+        uniform float u_scroll;
+        uniform float u_freq;
+        uniform float u_warp;
+        uniform float u_lines;
+        uniform float u_invert;
+
+        // 2D Simplex Noise
+        vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+        vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+        vec3 permute(vec3 x) { return mod289(((x * 34.0) + 1.0) * x); }
+
+        float snoise(vec2 v) {
+          const vec4 C = vec4(0.211324865405187, 0.366025403784439,
+                             -0.577350269189626, 0.024390243902439);
+          vec2 i  = floor(v + dot(v, C.yy));
+          vec2 x0 = v - i + dot(i, C.xx);
+          vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+          vec4 x12 = x0.xyxy + C.xxzz;
+          x12.xy -= i1;
+          i = mod289(i);
+          vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
+          vec3 m = max(0.5 - vec3(dot(x0, x0), dot(x12.xy, x12.xy), dot(x12.zw, x12.zw)), 0.0);
+          m = m * m;
+          m = m * m;
+          vec3 x = 2.0 * fract(p * C.www) - 1.0;
+          vec3 h = abs(x) - 0.5;
+          vec3 ox = floor(x + 0.5);
+          vec3 a0 = x - ox;
+          m *= 1.79284291400159 - 0.85373472095314 * (a0 * a0 + h * h);
+          vec3 g;
+          g.x = a0.x * x0.x + h.x * x0.y;
+          g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+          return 130.0 * dot(m, g);
+        }
+
+        float silkWave(vec2 uv, vec2 m, float t) {
+          vec2 p = uv * vec2(0.88, 0.95) * u_freq;
+          p.y -= u_scroll * 0.42;
+
+          // Smooth gravitational elevation under cursor
+          vec2 d = uv - m;
+          float dist2 = dot(d, d);
+          float pull = exp(-dist2 * 5.8) * (0.22 + u_vel * 0.36);
+
+          // Low-frequency sculptural silk drapery (2 smooth octaves, zero static)
+          float n1 = snoise(vec2(p.x * 0.95 + t * 0.085, p.y * 0.72 - t * 0.055));
+          float n2 = snoise(vec2(p.x * 1.85 - t * 0.06 + n1 * 0.45 * u_warp, p.y * 1.35 + t * 0.045));
+
+          float flow = uv.y
+            + n1 * 0.28 * u_warp
+            + n2 * 0.095 * u_warp
+            + sin(uv.x * 1.6 - t * 0.14 + n1 * 1.2) * 0.08
+            - pull * 0.36;
+          return flow;
+        }
+
+        void main() {
+          vec2 st = gl_FragCoord.xy / u_res.xy;
+          float aspect = u_res.x / max(u_res.y, 1.0);
+          vec2 uv = (st - 0.5) * vec2(aspect, 1.0);
+          vec2 m = (u_mouse - 0.5) * vec2(aspect, 1.0);
+
+          float f = silkWave(uv, m, u_time);
+
+          // Razor-sharp anti-aliased parallel ribbon contours
+          float scaled = f * u_lines;
+          float frac = abs(fract(scaled - 0.5) - 0.5);
+          #ifdef GL_OES_standard_derivatives
+          float fw = max(fwidth(scaled), 0.001);
+          #else
+          float fw = 0.028;
+          #endif
+          float fineLine = 1.0 - smoothstep(0.0, fw * 1.25, frac);
+
+          // Every 5th filament slightly brighter for depth hierarchy
+          float majorScaled = f * (u_lines * 0.2);
+          float majorFrac = abs(fract(majorScaled - 0.5) - 0.5);
+          #ifdef GL_OES_standard_derivatives
+          float mfw = max(fwidth(majorScaled), 0.001);
+          #else
+          float mfw = 0.028;
+          #endif
+          float majorLine = 1.0 - smoothstep(0.0, mfw * 1.45, majorFrac);
+
+          // Sculptural directional slope lighting (silk sheen on ridges)
+          float eps = 0.014;
+          float fx = silkWave(uv + vec2(eps, 0.0), m, u_time);
+          float fy = silkWave(uv + vec2(0.0, eps), m, u_time);
+          vec3 n = normalize(vec3((f - fx) * 14.0, (f - fy) * 14.0, 1.0));
+          vec3 lightDir = normalize(vec3(0.38, 0.72, 0.58));
+          float sheen = pow(clamp(dot(n, lightDir), 0.0, 1.0), 3.0);
+          float ridge = clamp(abs(f - fy) * 28.0, 0.0, 1.0);
+
+          // Composition: luminous sculptural field in upper-right stage, calm obsidian behind text
+          float scrollCalm = mix(1.0, 0.16, smoothstep(0.06, 0.75, u_scroll));
+          float upperStage = smoothstep(-0.32, 0.36, uv.y + uv.x * 0.22);
+          float topFade = 1.0 - smoothstep(0.38, 0.52, uv.y);
+          float radialSoft = 1.0 - smoothstep(0.45, 1.42, length((uv - vec2(0.18, 0.16)) * vec2(0.85, 1.05)));
+          float cursorBloom = exp(-dot(uv - m, uv - m) * 5.0) * 0.42;
+
+          float stageMask = (0.14 + 0.86 * upperStage) * (0.45 + 0.55 * radialSoft) * mix(0.65, 1.0, topFade) * scrollCalm;
+          float lineAlpha = (fineLine * (0.20 + ridge * 0.24) + majorLine * 0.34) * (stageMask + cursorBloom * 0.45 * scrollCalm);
+          float ambientVolume = sheen * 0.085 * stageMask;
+
+          vec3 darkBg = vec3(0.024, 0.024, 0.024);
+          vec3 darkInk = vec3(0.949, 0.941, 0.922);
+          vec3 darkCol = mix(darkBg + vec3(ambientVolume), darkInk, clamp(lineAlpha, 0.0, 0.72));
+
+          vec3 lightBg = vec3(0.945, 0.937, 0.914);
+          vec3 lightInk = vec3(0.059, 0.059, 0.055);
+          vec3 lightCol = mix(lightBg - vec3(ambientVolume * 0.45), lightInk, clamp(lineAlpha * 0.78, 0.0, 0.56));
+
+          vec3 col = mix(darkCol, lightCol, u_invert);
+
+          // Micro dither to prevent 8-bit banding
+          float dither = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+          col += dither * (1.0 / 255.0);
+
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
+
+      const compile = (type, src) => {
+        const sh = ctx.createShader(type);
+        ctx.shaderSource(sh, src);
+        ctx.compileShader(sh);
+        if (!ctx.getShaderParameter(sh, ctx.COMPILE_STATUS)) {
+          ctx.deleteShader(sh);
+          return null;
+        }
+        return sh;
+      };
+
+      const vs = compile(ctx.VERTEX_SHADER, vertSrc);
+      const fs = compile(ctx.FRAGMENT_SHADER, fragSrc);
+      if (!vs || !fs) return false;
+
+      const prog = ctx.createProgram();
+      ctx.attachShader(prog, vs);
+      ctx.attachShader(prog, fs);
+      ctx.linkProgram(prog);
+      if (!ctx.getProgramParameter(prog, ctx.LINK_STATUS)) return false;
+
+      ctx.useProgram(prog);
+      const buf = ctx.createBuffer();
+      ctx.bindBuffer(ctx.ARRAY_BUFFER, buf);
+      ctx.bufferData(ctx.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), ctx.STATIC_DRAW);
+
+      const posLoc = ctx.getAttribLocation(prog, "a_pos");
+      ctx.enableVertexAttribArray(posLoc);
+      ctx.vertexAttribPointer(posLoc, 2, ctx.FLOAT, false, 0, 0);
+
+      const uniforms = {
+        res: ctx.getUniformLocation(prog, "u_res"),
+        time: ctx.getUniformLocation(prog, "u_time"),
+        mouse: ctx.getUniformLocation(prog, "u_mouse"),
+        vel: ctx.getUniformLocation(prog, "u_vel"),
+        scroll: ctx.getUniformLocation(prog, "u_scroll"),
+        freq: ctx.getUniformLocation(prog, "u_freq"),
+        warp: ctx.getUniformLocation(prog, "u_warp"),
+        lines: ctx.getUniformLocation(prog, "u_lines"),
+        invert: ctx.getUniformLocation(prog, "u_invert"),
+      };
+
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.viewport(0, 0, canvas.width, canvas.height);
+      };
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+
+      const t0 = performance.now();
+      const render = (now) => {
+        const t = reduceMotion ? 1.8 : (now - t0) * 0.001;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const scrollRatio = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 1.15)));
+        shaderState.scroll += (scrollRatio - shaderState.scroll) * 0.08;
+        shaderState.mouseX += (shaderState.targetMouseX - shaderState.mouseX) * 0.07;
+        shaderState.mouseY += (shaderState.targetMouseY - shaderState.mouseY) * 0.07;
+        shaderState.vel *= 0.92;
+        shaderState.freq += (shaderState.targetFreq - shaderState.freq) * 0.05;
+        shaderState.warp += (shaderState.targetWarp - shaderState.warp) * 0.05;
+        shaderState.lines += (shaderState.targetLines - shaderState.lines) * 0.05;
+        shaderState.invert += (shaderState.targetInvert - shaderState.invert) * 0.08;
+
+        ctx.uniform2f(uniforms.res, canvas.width, canvas.height);
+        ctx.uniform1f(uniforms.time, t);
+        ctx.uniform2f(uniforms.mouse, shaderState.mouseX, 1.0 - shaderState.mouseY);
+        ctx.uniform1f(uniforms.vel, shaderState.vel);
+        ctx.uniform1f(uniforms.scroll, shaderState.scroll + (window.scrollY / maxScroll) * 0.25);
+        ctx.uniform1f(uniforms.freq, shaderState.freq);
+        ctx.uniform1f(uniforms.warp, shaderState.warp);
+        ctx.uniform1f(uniforms.lines, shaderState.lines);
+        ctx.uniform1f(uniforms.invert, shaderState.invert);
+
+        ctx.drawArrays(ctx.TRIANGLE_STRIP, 0, 4);
+        requestAnimationFrame(render);
+      };
+      requestAnimationFrame(render);
+      return true;
+    };
+
+    const initFallback2D = () => {
+      const ctx2d = canvas.getContext("2d");
+      if (!ctx2d) return;
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+
+      const draw = (now) => {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const t = reduceMotion ? 1.5 : now * 0.00045;
+        const light = root.getAttribute("data-theme") === "light";
+        ctx2d.fillStyle = light ? "#f1efe9" : "#060606";
+        ctx2d.fillRect(0, 0, w, h);
+
+        const rows = 44;
+        const cols = 72;
+        const scrollDim = Math.max(0.28, 1 - window.scrollY / (h * 1.1));
+        ctx2d.strokeStyle = light
+          ? `rgba(15, 15, 14, ${(0.18 * scrollDim).toFixed(3)})`
+          : `rgba(242, 240, 235, ${(0.18 * scrollDim).toFixed(3)})`;
+        ctx2d.lineWidth = 1;
+
+        for (let r = 0; r < rows; r++) {
+          ctx2d.beginPath();
+          const baseY = (r / (rows - 1)) * h * 1.08 - h * 0.04;
+          for (let c = 0; c <= cols; c++) {
+            const nx = c / cols;
+            const x = nx * w;
+            const wave =
+              Math.sin(nx * 5.2 + t + r * 0.16) * 26 +
+              Math.cos(nx * 2.8 - t * 0.7 + r * 0.24) * 18;
+            const dx = nx - shaderState.targetMouseX;
+            const dy = baseY / h - shaderState.targetMouseY;
+            const pull = Math.exp(-(dx * dx + dy * dy) * 14) * 34;
+            const y = baseY + wave - pull;
+            if (c === 0) ctx2d.moveTo(x, y);
+            else ctx2d.lineTo(x, y);
+          }
+          ctx2d.stroke();
+        }
+        requestAnimationFrame(draw);
+      };
+      requestAnimationFrame(draw);
+    };
+
+    if (!gl || !initWebGL(gl)) {
+      initFallback2D();
+    }
   }
 
-  /* 5. Copy Helpers */
-  async function copyText(text) {
+  /* =========================================================================
+     5. CURSOR TRACKING, TELEMETRY & MAGNETIC RETICLE
+     ========================================================================= */
+  const cursor = document.getElementById("cursor");
+  const cursorLabel = document.getElementById("cursor-label");
+  let lastMX = window.innerWidth * 0.5;
+  let lastMY = window.innerHeight * 0.5;
+  let curX = lastMX;
+  let curY = lastMY;
+
+  if (finePointer) {
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        const dx = e.clientX - lastMX;
+        const dy = e.clientY - lastMY;
+        const speed = Math.min(1.5, Math.hypot(dx, dy) / 36);
+        shaderState.vel = Math.max(shaderState.vel, speed);
+        lastMX = e.clientX;
+        lastMY = e.clientY;
+
+        shaderState.targetMouseX = e.clientX / Math.max(1, window.innerWidth);
+        shaderState.targetMouseY = e.clientY / Math.max(1, window.innerHeight);
+
+        if (coordsEl) {
+          coordsEl.textContent = `X ${shaderState.targetMouseX.toFixed(2)} · Y ${shaderState.targetMouseY.toFixed(2)}`;
+        }
+        if (cursor) cursor.classList.add("is-visible");
+      },
+      { passive: true }
+    );
+
+    document.addEventListener("mouseleave", () => {
+      if (cursor) cursor.classList.remove("is-visible");
+    });
+
+    if (cursor && cursorLabel) {
+      const tickCursor = () => {
+        curX += (lastMX - curX) * 0.22;
+        curY += (lastMY - curY) * 0.22;
+        cursor.style.transform = `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%)`;
+        requestAnimationFrame(tickCursor);
+      };
+      requestAnimationFrame(tickCursor);
+
+      document.querySelectorAll("[data-cursor]").forEach((el) => {
+        el.addEventListener("mouseenter", () => {
+          cursorLabel.textContent = el.getAttribute("data-cursor") || "";
+          cursor.classList.add("is-active");
+        });
+        el.addEventListener("mouseleave", () => {
+          cursor.classList.remove("is-active");
+        });
+      });
+    }
+  }
+
+  /* =========================================================================
+     6. SELECTED SYSTEMS: HOVER SHADER MORPH & CATEGORY FILTER
+     ========================================================================= */
+  const workItems = [...document.querySelectorAll(".work-item")];
+
+  workItems.forEach((item) => {
+    const shaderKey = item.getAttribute("data-shader") || "default";
+    item.addEventListener("mouseenter", () => setPreset(shaderKey));
+    item.addEventListener("mouseleave", () => setPreset(pageShader));
+  });
+
+  const filterLinks = [...document.querySelectorAll(".filter-link")];
+  filterLinks.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cat = btn.getAttribute("data-filter");
+      filterLinks.forEach((b) => b.classList.toggle("is-active", b === btn));
+      workItems.forEach((item) => {
+        const match = cat === "all" || item.getAttribute("data-category") === cat;
+        item.classList.toggle("is-hidden", !match);
+      });
+    });
+  });
+
+  /* =========================================================================
+     7. SCROLL-VELOCITY KINETIC MARQUEE
+     ========================================================================= */
+  const marqueeTrack = document.getElementById("marquee-track");
+  if (marqueeTrack && !reduceMotion) {
+    let offset = 0;
+    let lastScrollY = window.scrollY;
+    let scrollBoost = 0;
+    let dir = 1;
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        const delta = window.scrollY - lastScrollY;
+        lastScrollY = window.scrollY;
+        if (Math.abs(delta) > 0.5) {
+          dir = delta > 0 ? 1 : -1;
+          scrollBoost = Math.min(10, scrollBoost + Math.abs(delta) * 0.08);
+        }
+      },
+      { passive: true }
+    );
+
+    const tickMarquee = () => {
+      const half = marqueeTrack.scrollWidth * 0.5;
+      if (half > 0) {
+        offset += dir * (0.55 + scrollBoost);
+        scrollBoost *= 0.92;
+        if (offset >= half) offset -= half;
+        if (offset < 0) offset += half;
+        marqueeTrack.style.transform = `translate3d(${-offset.toFixed(2)}px, 0, 0)`;
+      }
+      requestAnimationFrame(tickMarquee);
+    };
+    requestAnimationFrame(tickMarquee);
+  }
+
+  /* =========================================================================
+     8. ONE-CLICK COPY WITH INLINE FEEDBACK
+     ========================================================================= */
+  async function copyToClipboard(text) {
     try {
       await navigator.clipboard.writeText(text);
       return true;
@@ -92,474 +546,70 @@
     }
   }
 
-  document.querySelectorAll("[data-copy-email]").forEach((btn) => {
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      const addr = btn.getAttribute("data-copy-email");
-      if (!addr) return;
-      const ok = await copyText(addr);
-      const label = btn.querySelector("[data-copy-label]");
+      const val = btn.getAttribute("data-copy");
+      if (!val) return;
+      const ok = await copyToClipboard(val);
+      const label = btn.querySelector("[data-copy-text]");
       if (ok && label) {
         const orig = label.textContent;
-        label.textContent = "Copied ✓";
+        label.textContent = "COPIED TO CLIPBOARD";
         window.setTimeout(() => {
           label.textContent = orig;
-        }, 1800);
+        }, 1600);
       }
-      showToast(ok ? `Copied ${addr}` : addr);
     });
   });
 
-  /* 6. Mobile Navigation */
-  const navToggle = document.querySelector(".nav-toggle");
-  const nav = document.getElementById("site-nav");
-  const navLinks = [...document.querySelectorAll(".site-nav a")];
-
-  if (navToggle && nav) {
-    const setOpen = (open) => {
-      nav.classList.toggle("is-open", open);
-      navToggle.setAttribute("aria-expanded", String(open));
-      navToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
-    };
-    navToggle.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
-    navLinks.forEach((link) => link.addEventListener("click", () => setOpen(false)));
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") setOpen(false);
-    });
+  /* =========================================================================
+     9. SCROLL REVEAL & NAV SPY
+     ========================================================================= */
+  const revealEls = [...document.querySelectorAll(".reveal-up")];
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+  } else {
+    const revObs = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+    );
+    revealEls.forEach((el) => revObs.observe(el));
+    window.setTimeout(() => {
+      revealEls.forEach((el) => el.classList.add("is-visible"));
+    }, 1200);
   }
 
-  /* 7. Scroll Spy */
+  const navLinks = [...document.querySelectorAll(".chrome-nav a")];
   const sections = [...document.querySelectorAll("main section[id]")];
   if (sections.length && "IntersectionObserver" in window) {
     const spy = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          navLinks.forEach((link) => {
-            const match = link.getAttribute("href") === `#${entry.target.id}`;
-            if (match) link.setAttribute("aria-current", "true");
-            else link.removeAttribute("aria-current");
+          navLinks.forEach((a) => {
+            const active = a.getAttribute("href") === `#${entry.target.id}`;
+            if (active) a.setAttribute("aria-current", "true");
+            else a.removeAttribute("aria-current");
           });
         });
       },
-      { rootMargin: "-40% 0px -50% 0px", threshold: 0.01 }
+      { rootMargin: "-42% 0px -48% 0px", threshold: 0.01 }
     );
     sections.forEach((s) => spy.observe(s));
   }
 
-  /* 8. Interactive Protocol Blueprint Inspector */
-  const BLUEPRINTS = {
-    mcpgate: {
-      badge: "GO · ZERO-TRUST MCP",
-      summary:
-        "Five-layer zero-trust security gateway intercepting MCP tool calls with prompt-injection defense, HMAC secret redaction, and tamper-evident SHA-256 audit trails.",
-      specs: [
-        ["LAYERS", "5-Gate Proxy"],
-        ["TRANSPORT", "HTTP / SSE"],
-        ["AUDIT", "SHA-256 Chain"],
-      ],
-      cmd: "mcpgate serve --port 8089 --upstream http://localhost:8080",
-      repoLabel: "github.com/Noooblien/mcpgate",
-      repoUrl: "https://github.com/Noooblien/mcpgate",
-      svg: `
-        <svg class="bp-svg" viewBox="0 0 460 176" fill="none" role="img" aria-label="MCPGate five-layer security gateway architecture">
-          <defs>
-            <marker id="arr-m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M1 1l6 3-6 3" fill="none" stroke="currentColor" stroke-width="1.4" />
-            </marker>
-          </defs>
-          <g opacity="0.14"><path d="M0 44h460M0 88h460M0 132h460M115 0v176M230 0v176M345 0v176" stroke="currentColor" stroke-dasharray="2 4" /></g>
-          <path d="M104 88h36" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr-m)" />
-          <path d="M320 88h36" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr-m)" />
-          <path class="flow-pulse" d="M104 88h36" stroke="#FF551F" stroke-width="2" />
-          <path class="flow-pulse delay-1" d="M320 88h36" stroke="#22C55E" stroke-width="2" />
-          <rect x="16" y="56" width="88" height="64" rx="5" class="svg-node" />
-          <text x="60" y="83" text-anchor="middle" class="svg-label">AGENT</text>
-          <text x="60" y="100" text-anchor="middle" class="svg-sub">JSON-RPC</text>
-          <rect x="142" y="20" width="176" height="136" rx="6" class="svg-core" />
-          <text x="230" y="40" text-anchor="middle" class="svg-core-title">MCPGATE (:8089)</text>
-          <rect x="156" y="50" width="148" height="17" rx="3" class="svg-layer" />
-          <text x="230" y="62" text-anchor="middle" class="svg-layer-txt">L1-2 · Rate Limit &amp; RBAC</text>
-          <rect x="156" y="73" width="148" height="17" rx="3" class="svg-layer accent" />
-          <text x="230" y="85" text-anchor="middle" class="svg-layer-txt">L3 · Injection Firewall</text>
-          <rect x="156" y="96" width="148" height="17" rx="3" class="svg-layer" />
-          <text x="230" y="108" text-anchor="middle" class="svg-layer-txt">L4 · Secret &amp; PII Redactor</text>
-          <rect x="156" y="119" width="148" height="17" rx="3" class="svg-layer" />
-          <text x="230" y="131" text-anchor="middle" class="svg-layer-txt">L5 · SHA-256 Audit Chain</text>
-          <rect x="358" y="56" width="86" height="64" rx="5" class="svg-node ok" />
-          <text x="401" y="83" text-anchor="middle" class="svg-label">MCP HOST</text>
-          <text x="401" y="100" text-anchor="middle" class="svg-sub">SANITIZED</text>
-        </svg>`,
-    },
-    agentvcr: {
-      badge: "GO · FLIGHT RECORDER",
-      summary:
-        "Deterministic trajectory recorder and time-travel debugger for multi-step AI agents. Capture every LLM & tool call, verify invariants, and fork execution at any step N.",
-      specs: [
-        ["INTEGRATION", "Zero Code"],
-        ["DEBUGGING", "Step-N Fork"],
-        ["VERIFICATION", "TLA+ / Sentry"],
-      ],
-      cmd: "agentvcr fork -id trace_1760800000 -step 5",
-      repoLabel: "github.com/Noooblien/agentvcr",
-      repoUrl: "https://github.com/Noooblien/agentvcr",
-      svg: `
-        <svg class="bp-svg" viewBox="0 0 460 176" fill="none" role="img" aria-label="AgentVCR flight recorder and time-travel forking architecture">
-          <defs>
-            <marker id="arr-v" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M1 1l6 3-6 3" fill="none" stroke="currentColor" stroke-width="1.4" />
-            </marker>
-          </defs>
-          <g opacity="0.14"><path d="M0 44h460M0 88h460M0 132h460M115 0v176M230 0v176M345 0v176" stroke="currentColor" stroke-dasharray="2 4" /></g>
-          <path d="M106 54h38" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr-v)" />
-          <path d="M266 54h56" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr-v)" />
-          <path d="M205 84v28" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr-v)" />
-          <path d="M266 134h56" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr-v)" />
-          <path class="flow-pulse" d="M106 54h38" stroke="#FF551F" stroke-width="2" />
-          <path class="flow-pulse delay-1" d="M266 134h56" stroke="#FF551F" stroke-width="2" />
-          <rect x="16" y="26" width="90" height="56" rx="5" class="svg-node" />
-          <text x="61" y="51" text-anchor="middle" class="svg-label">AGENT</text>
-          <text x="61" y="67" text-anchor="middle" class="svg-sub">base_url</text>
-          <rect x="146" y="22" width="120" height="62" rx="6" class="svg-core" />
-          <text x="206" y="47" text-anchor="middle" class="svg-core-title">VCR PROXY</text>
-          <text x="206" y="66" text-anchor="middle" class="svg-sub">:8088 · HASH LOG</text>
-          <rect x="324" y="26" width="120" height="56" rx="5" class="svg-node ok" />
-          <text x="384" y="51" text-anchor="middle" class="svg-label">UPSTREAM</text>
-          <text x="384" y="67" text-anchor="middle" class="svg-sub">LLM / TOOLS</text>
-          <rect x="146" y="114" width="120" height="44" rx="5" class="svg-node" />
-          <text x="206" y="135" text-anchor="middle" class="svg-label">TRACE STORE</text>
-          <text x="206" y="149" text-anchor="middle" class="svg-sub">*.vcr.json</text>
-          <rect x="324" y="114" width="120" height="44" rx="5" class="svg-node accent" />
-          <text x="384" y="135" text-anchor="middle" class="svg-label">FORK STEP N</text>
-          <text x="384" y="149" text-anchor="middle" class="svg-sub">REPLAY BRANCH</text>
-        </svg>`,
-    },
-    agentad: {
-      badge: "GO · AAP PROTOCOL",
-      summary:
-        "Zero-jailbreak M2M sponsored discovery protocol for the agentic web: sub-50ms Vickrey RTB auctions, typed factsheets, AST guardrail purifiers, and Ed25519 Proof-of-Impression.",
-      specs: [
-        ["LATENCY", "<50ms RTB"],
-        ["SECURITY", "AST Purifier"],
-        ["RECEIPTS", "Ed25519 PoI"],
-      ],
-      cmd: "agentad pipeline --well-known /.well-known/agent-ads.json",
-      repoLabel: "github.com/Noooblien/agentad",
-      repoUrl: "https://github.com/Noooblien/agentad",
-      svg: `
-        <svg class="bp-svg" viewBox="0 0 460 176" fill="none" role="img" aria-label="AgentAd protocol auction and verification pipeline">
-          <defs>
-            <marker id="arr-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M1 1l6 3-6 3" fill="none" stroke="currentColor" stroke-width="1.4" />
-            </marker>
-          </defs>
-          <g opacity="0.14"><path d="M0 44h460M0 88h460M0 132h460M115 0v176M230 0v176M345 0v176" stroke="currentColor" stroke-dasharray="2 4" /></g>
-          <path d="M104 88h22" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr-a)" />
-          <path d="M218 88h22" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr-a)" />
-          <path d="M332 88h22" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr-a)" />
-          <path class="flow-pulse" d="M104 88h22" stroke="#FF551F" stroke-width="2" />
-          <path class="flow-pulse delay-1" d="M218 88h22" stroke="#FF551F" stroke-width="2" />
-          <path class="flow-pulse" d="M332 88h22" stroke="#22C55E" stroke-width="2" />
-          <rect x="14" y="54" width="90" height="68" rx="5" class="svg-node" />
-          <text x="59" y="83" text-anchor="middle" class="svg-label">INTENT</text>
-          <text x="59" y="100" text-anchor="middle" class="svg-sub">ZERO-PII</text>
-          <rect x="128" y="48" width="90" height="80" rx="6" class="svg-core" />
-          <text x="173" y="79" text-anchor="middle" class="svg-core-title">RTB ENGINE</text>
-          <text x="173" y="96" text-anchor="middle" class="svg-sub">&lt;50ms VICKREY</text>
-          <text x="173" y="111" text-anchor="middle" class="svg-sub">AQS SCORED</text>
-          <rect x="242" y="48" width="90" height="80" rx="5" class="svg-node accent" />
-          <text x="287" y="79" text-anchor="middle" class="svg-label">PURIFIER</text>
-          <text x="287" y="96" text-anchor="middle" class="svg-sub">TYPED AST</text>
-          <text x="287" y="111" text-anchor="middle" class="svg-sub">NO FREE TEXT</text>
-          <rect x="356" y="54" width="90" height="68" rx="5" class="svg-node ok" />
-          <text x="401" y="83" text-anchor="middle" class="svg-label">ED25519</text>
-          <text x="401" y="100" text-anchor="middle" class="svg-sub">PoI RECEIPT</text>
-        </svg>`,
-    },
-    infra: {
-      badge: "AI × WEB3 · INFRA",
-      summary:
-        "Institutional validator, RPC, and sequencer operations paired with cryptographic agent identity, zero-knowledge constraint proofs, and deterministic human-in-the-loop governance.",
-      specs: [
-        ["ROLE", "Tech Lead"],
-        ["ORG", "InfraSingularity"],
-        ["CRYPTO", "ZK + Ed25519"],
-      ],
-      cmd: "conflux --config .conflux/config.yaml --metrics :9090",
-      repoLabel: "github.com/Noooblien/conflux",
-      repoUrl: "https://github.com/Noooblien/conflux",
-      svg: `
-        <svg class="bp-svg" viewBox="0 0 460 176" fill="none" role="img" aria-label="Institutional Web3 and AI orchestration mesh">
-          <defs>
-            <marker id="arr-i" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M1 1l6 3-6 3" fill="none" stroke="currentColor" stroke-width="1.4" />
-            </marker>
-          </defs>
-          <g opacity="0.14"><path d="M0 44h460M0 88h460M0 132h460M115 0v176M230 0v176M345 0v176" stroke="currentColor" stroke-dasharray="2 4" /></g>
-          <path d="M134 52h40M134 124h40M286 88h40" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr-i)" />
-          <path class="flow-pulse" d="M134 52h40" stroke="#FF551F" stroke-width="2" />
-          <path class="flow-pulse delay-1" d="M286 88h40" stroke="#22C55E" stroke-width="2" />
-          <rect x="18" y="28" width="116" height="48" rx="5" class="svg-node" />
-          <text x="76" y="50" text-anchor="middle" class="svg-label">VALIDATORS</text>
-          <text x="76" y="65" text-anchor="middle" class="svg-sub">RPC / NODES</text>
-          <rect x="18" y="100" width="116" height="48" rx="5" class="svg-node" />
-          <text x="76" y="122" text-anchor="middle" class="svg-label">SEQUENCERS</text>
-          <text x="76" y="137" text-anchor="middle" class="svg-sub">EVM / COSMOS</text>
-          <rect x="176" y="34" width="110" height="108" rx="6" class="svg-core" />
-          <text x="231" y="66" text-anchor="middle" class="svg-core-title">ZK + AUTH</text>
-          <text x="231" y="88" text-anchor="middle" class="svg-layer-txt">Intent-Scoped</text>
-          <text x="231" y="104" text-anchor="middle" class="svg-layer-txt">Bounded Policy</text>
-          <text x="231" y="120" text-anchor="middle" class="svg-sub">zkFHE / SNARK</text>
-          <rect x="328" y="52" width="114" height="72" rx="5" class="svg-node ok" />
-          <text x="385" y="83" text-anchor="middle" class="svg-label">AGENTS</text>
-          <text x="385" y="101" text-anchor="middle" class="svg-sub">HITL GOVERNED</text>
-        </svg>`,
-    },
-  };
-
-  const bpTabs = [...document.querySelectorAll(".bp-tab")];
-  const bpStage = document.getElementById("bp-stage");
-  const bpSummary = document.getElementById("bp-summary");
-  const bpSpecs = document.getElementById("bp-specs");
-  const bpCmd = document.getElementById("bp-command");
-  const bpLang = document.getElementById("bp-lang");
-  const bpRepoName = document.getElementById("bp-repo-name");
-  const bpRepoLink = document.getElementById("bp-repo-link");
-  const bpCopy = document.getElementById("bp-copy");
-
-  const renderBlueprint = (key) => {
-    const bp = BLUEPRINTS[key];
-    if (!bp) return;
-    bpTabs.forEach((t) => {
-      const active = t.getAttribute("data-bp") === key;
-      t.classList.toggle("is-active", active);
-      t.setAttribute("aria-selected", String(active));
-    });
-    if (bpStage) bpStage.innerHTML = bp.svg;
-    if (bpSummary) bpSummary.textContent = bp.summary;
-    if (bpLang) bpLang.textContent = bp.badge;
-    if (bpCmd) bpCmd.textContent = bp.cmd;
-    if (bpRepoName) bpRepoName.textContent = bp.repoLabel;
-    if (bpRepoLink) bpRepoLink.setAttribute("href", bp.repoUrl);
-    if (bpSpecs) {
-      bpSpecs.innerHTML = bp.specs
-        .map(([k, v]) => `<div><span class="mono bp-spec-k">${k}</span><strong>${v}</strong></div>`)
-        .join("");
-    }
-  };
-
-  bpTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      renderBlueprint(tab.getAttribute("data-bp"));
-    });
-  });
-
-  if (bpCopy && bpCmd) {
-    bpCopy.addEventListener("click", async () => {
-      const ok = await copyText(bpCmd.textContent || "");
-      bpCopy.textContent = ok ? "Copied" : "Copy";
-      showToast(ok ? "Command copied to clipboard" : "Copy failed");
-      window.setTimeout(() => {
-        bpCopy.textContent = "Copy";
-      }, 1500);
-    });
-  }
-
-  /* 9. Systems Category Filter */
-  const filterBtns = [...document.querySelectorAll(".filter-btn")];
-  const filterItems = [...document.querySelectorAll("[data-category]")];
-  const indexHeading = document.querySelector(".index-heading");
-  const flagshipGrid = document.getElementById("flagship-grid");
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const cat = btn.getAttribute("data-filter");
-      filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
-
-      let flagshipVisible = 0;
-      let indexVisible = 0;
-      filterItems.forEach((el) => {
-        const match = cat === "all" || el.getAttribute("data-category") === cat;
-        el.classList.toggle("is-hidden", !match);
-        if (match) {
-          if (el.classList.contains("sys-card")) flagshipVisible++;
-          else indexVisible++;
-        }
-      });
-
-      if (flagshipGrid) flagshipGrid.style.display = flagshipVisible ? "" : "none";
-      if (indexHeading) {
-        indexHeading.style.display = flagshipVisible && indexVisible ? "" : "none";
-      }
-    });
-  });
-
-  /* 10. Command Palette (Cmd+K / Ctrl+K) */
-  const cmdModal = document.getElementById("cmd-modal");
-  const cmdOpen = document.getElementById("cmd-open");
-  const cmdClose = document.getElementById("cmd-close");
-  const cmdInput = document.getElementById("cmd-input");
-  const cmdList = document.getElementById("cmd-list");
-
-  const COMMANDS = [
-    { label: "Jump to Flagship Systems", tag: "SECTION", run: () => location.assign("#systems") },
-    { label: "Jump to Track Record", tag: "SECTION", run: () => location.assign("#experience") },
-    { label: "Jump to Technical Stack", tag: "SECTION", run: () => location.assign("#stack") },
-    { label: "Jump to Contact", tag: "SECTION", run: () => location.assign("#contact") },
-    {
-      label: "Copy Email (rsm050501@gmail.com)",
-      tag: "ACTION",
-      run: async () => {
-        await copyText("rsm050501@gmail.com");
-        showToast("Copied rsm050501@gmail.com");
-      },
-    },
-    {
-      label: "Toggle Dark / Light Theme",
-      tag: "ACTION",
-      run: () => {
-        const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-        setTheme(next, true);
-        showToast(`Theme switched to ${next === "light" ? "Blueprint Light" : "Obsidian Dark"}`);
-      },
-    },
-    { label: "Open AgentVCR on GitHub", tag: "REPO", run: () => window.open("https://github.com/Noooblien/agentvcr", "_blank", "noopener") },
-    { label: "Open MCPGate on GitHub", tag: "REPO", run: () => window.open("https://github.com/Noooblien/mcpgate", "_blank", "noopener") },
-    { label: "Open AgentAd (AAP) on GitHub", tag: "REPO", run: () => window.open("https://github.com/Noooblien/agentad", "_blank", "noopener") },
-    { label: "Open Conflux on GitHub", tag: "REPO", run: () => window.open("https://github.com/Noooblien/conflux", "_blank", "noopener") },
-    { label: "Open TimeCapsule on GitHub", tag: "REPO", run: () => window.open("https://github.com/Noooblien/timecapsule", "_blank", "noopener") },
-    { label: "Open Veylix Studio", tag: "LINK", run: () => window.open("https://veylix.tech", "_blank", "noopener") },
-    { label: "Open LinkedIn Profile", tag: "LINK", run: () => window.open("https://www.linkedin.com/in/rahulsinghmaraskole/", "_blank", "noopener") },
-    { label: "Open X / Twitter (@noooblien)", tag: "LINK", run: () => window.open("https://x.com/noooblien", "_blank", "noopener") },
-  ];
-
-  let filteredCmds = [...COMMANDS];
-  let selectedIdx = 0;
-
-  const renderCommands = (query = "") => {
-    if (!cmdList) return;
-    const q = query.trim().toLowerCase();
-    filteredCmds = q
-      ? COMMANDS.filter((c) => c.label.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q))
-      : [...COMMANDS];
-    selectedIdx = 0;
-
-    if (!filteredCmds.length) {
-      cmdList.innerHTML = `<li class="cmd-item"><span>No matching commands</span><span class="cmd-item-tag">EMPTY</span></li>`;
-      return;
-    }
-
-    cmdList.innerHTML = filteredCmds
-      .map(
-        (c, idx) =>
-          `<li class="cmd-item${idx === 0 ? " is-selected" : ""}" role="option" data-cmd-idx="${idx}">
-            <span>${c.label}</span>
-            <span class="cmd-item-tag">${c.tag}</span>
-          </li>`
-      )
-      .join("");
-  };
-
-  const openCmd = () => {
-    if (!cmdModal || !cmdInput) return;
-    cmdModal.hidden = false;
-    cmdInput.value = "";
-    renderCommands("");
-    cmdInput.focus();
-  };
-
-  const closeCmd = () => {
-    if (!cmdModal) return;
-    cmdModal.hidden = true;
-  };
-
-  const executeSelected = () => {
-    const item = filteredCmds[selectedIdx];
-    if (!item) return;
-    closeCmd();
-    item.run();
-  };
-
-  if (cmdOpen) cmdOpen.addEventListener("click", openCmd);
-  if (cmdClose) cmdClose.addEventListener("click", closeCmd);
-  if (cmdModal) {
-    cmdModal.addEventListener("click", (e) => {
-      if (e.target === cmdModal) closeCmd();
-    });
-  }
-  if (cmdInput) {
-    cmdInput.addEventListener("input", () => renderCommands(cmdInput.value));
-    cmdInput.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
-        if (!filteredCmds.length) return;
-        selectedIdx = (selectedIdx + 1) % filteredCmds.length;
-        updateCmdSelection();
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        if (!filteredCmds.length) return;
-        selectedIdx = (selectedIdx - 1 + filteredCmds.length) % filteredCmds.length;
-        updateCmdSelection();
-      } else if (e.key === "Enter") {
-        e.preventDefault();
-        executeSelected();
-      } else if (e.key === "Escape") {
-        closeCmd();
-      }
-    });
-  }
-
-  function updateCmdSelection() {
-    if (!cmdList) return;
-    [...cmdList.querySelectorAll(".cmd-item")].forEach((el, idx) => {
-      el.classList.toggle("is-selected", idx === selectedIdx);
-      if (idx === selectedIdx) el.scrollIntoView({ block: "nearest" });
-    });
-  }
-
-  if (cmdList) {
-    cmdList.addEventListener("click", (e) => {
-      const item = e.target.closest("[data-cmd-idx]");
-      if (!item) return;
-      selectedIdx = Number(item.getAttribute("data-cmd-idx"));
-      executeSelected();
-    });
-  }
-
-  document.addEventListener("keydown", (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-      e.preventDefault();
-      if (cmdModal && !cmdModal.hidden) closeCmd();
-      else openCmd();
-    } else if (e.key === "Escape" && cmdModal && !cmdModal.hidden) {
-      closeCmd();
-    }
-  });
-
-  /* 11. Scroll Reveal */
-  const reveals = [...document.querySelectorAll(".reveal")];
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    reveals.forEach((el) => el.classList.add("is-visible"));
-  } else {
-    const revealer = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.08 }
-    );
-    reveals.forEach((el) => revealer.observe(el));
-    window.setTimeout(() => {
-      reveals.forEach((el) => el.classList.add("is-visible"));
-    }, 900);
-  }
-
-  /* 12. Live GitHub Star Refresh (single batched request, 30-min session cache) */
+  /* =========================================================================
+     10. SINGLE BATCHED LIVE GITHUB STAR REFRESH (30-MIN SESSION CACHE)
+     ========================================================================= */
   const starNodes = [...document.querySelectorAll("[data-stars-repo]")];
   if (starNodes.length) {
-    const CACHE_KEY = "rsm-gh-stars-v1";
+    const CACHE_KEY = "rsm-gh-stars-v2";
     const applyStars = (map) => {
       starNodes.forEach((node) => {
         const key = (node.getAttribute("data-stars-repo") || "").toLowerCase();
@@ -578,7 +628,7 @@
           cached = parsed.stars;
         }
       }
-    } catch (_err) {}
+    } catch (_e) {}
 
     if (cached) {
       applyStars(cached);
@@ -598,11 +648,9 @@
           applyStars(map);
           try {
             sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), stars: map }));
-          } catch (_err) {}
+          } catch (_e) {}
         })
-        .catch(() => {
-          // Keep SSR fallback star counts
-        });
+        .catch(() => {});
     }
   }
 })();

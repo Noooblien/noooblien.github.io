@@ -2,6 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://noooblien.github.io/</loc>
-    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://noooblien.github.io/projects/agentvcr/</loc>
+  </url>
+  <url>
+    <loc>https://noooblien.github.io/projects/mcpgate/</loc>
+  </url>
+  <url>
+    <loc>https://noooblien.github.io/projects/agentad/</loc>
+  </url>
+  <url>
+    <loc>https://noooblien.github.io/projects/zerokit/</loc>
+  </url>
+  <url>
+    <loc>https://noooblien.github.io/projects/infinite-os/</loc>
+  </url>
+  <url>
+    <loc>https://noooblien.github.io/projects/timecapsule/</loc>
+  </url>
+  <url>
+    <loc>https://noooblien.github.io/projects/tvos-zenith/</loc>
   </url>
 </urlset>
