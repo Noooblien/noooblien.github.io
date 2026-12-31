@@ -1,31 +1,46 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Page not found — Rahul Singh Maraskole</title>
+    <title>404 — Rahul Singh Maraskole</title>
     <meta name="description" content="The requested page was not found on noooblien.github.io." />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#07090d" />
+    <meta name="theme-color" content="#09090B" />
     <link rel="canonical" href="https://noooblien.github.io/404.html" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("rsm-theme");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="stylesheet" href="/css/styles.css" />
   </head>
   <body>
     <main class="not-found">
       <div class="not-found-card">
-        <p class="kicker">404</p>
-        <h1>This page is not here.</h1>
-        <p class="lede">The link may be outdated, or the page may have moved.</p>
+        <p class="section-index mono">ERROR 404 / ROUTE NOT FOUND</p>
+        <h1>Nothing at this coordinate<span class="accent-period">.</span></h1>
+        <p class="hero-lede">
+          The route you requested does not exist on <code>noooblien.github.io</code>, or it has
+          moved.
+        </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="/">Back to home</a>
-          <a class="btn btn-ghost" href="https://github.com/Noooblien">GitHub</a>
+          <a class="btn btn-primary" href="/">Return Home</a>
+          <a class="btn btn-ghost" href="https://github.com/Noooblien" target="_blank" rel="noreferrer">
+            GitHub ↗
+          </a>
         </div>
       </div>
     </main>

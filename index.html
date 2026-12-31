@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Rahul Singh Maraskole — Lead Blockchain Engineer</title>
+    <title>Rahul Singh Maraskole — Lead Blockchain &amp; AI Systems Engineer</title>
     <meta
       name="description"
-      content="Rahul Singh Maraskole is a Lead Blockchain Engineer in Raipur, India, working on protocol infrastructure, validators, RPC and node systems, shared sequencers, smart contracts, and AI × Web3 tooling."
+      content="Rahul Singh Maraskole (@Noooblien) — Lead Blockchain & AI Systems Engineer. Tech Lead at InfraSingularity, ex-Airchains, Founder of Veylix. Building zero-trust AI agent infrastructure, validators, RPC systems, and cryptographic protocols."
     />
     <meta name="author" content="Rahul Singh Maraskole" />
-    <meta name="theme-color" content="#07090d" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#09090B" />
+    <meta name="color-scheme" content="dark light" />
     <link rel="canonical" href="https://noooblien.github.io/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Rahul Singh Maraskole" />
-    <meta property="og:title" content="Rahul Singh Maraskole — Lead Blockchain Engineer" />
+    <meta property="og:title" content="Rahul Singh Maraskole — Lead Blockchain &amp; AI Systems Engineer" />
     <meta
       property="og:description"
-      content="Blockchain protocol and infrastructure, plus AI × Web3 and AI agent tooling. Based in Raipur, India. Open to remote work."
+      content="Building the zero-trust execution, protocol, and node infrastructure layer for autonomous AI agents and institutional Web3."
     />
     <meta property="og:url" content="https://noooblien.github.io/" />
     <meta property="og:image" content="https://noooblien.github.io/assets/og.png" />
@@ -27,331 +27,678 @@
     <meta property="og:locale" content="en_IN" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Rahul Singh Maraskole — Lead Blockchain Engineer" />
+    <meta name="twitter:site" content="@noooblien" />
+    <meta name="twitter:creator" content="@noooblien" />
+    <meta name="twitter:title" content="Rahul Singh Maraskole — Lead Blockchain &amp; AI Systems Engineer" />
     <meta
       name="twitter:description"
-      content="Blockchain protocol and infrastructure, plus AI × Web3 and AI agent tooling."
+      content="Lead Blockchain & AI Systems Engineer. Validators, RPC & node infrastructure, zkFHE, and zero-trust MCP agent systems."
     />
     <meta name="twitter:image" content="https://noooblien.github.io/assets/og.png" />
-    <!-- TODO: Add twitter:site / twitter:creator if you want the public X handle listed. GitHub currently shows @noooblien. -->
 
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/css/styles.css" />
-    <script>
-      document.documentElement.classList.add("js");
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Rahul Singh Maraskole",
+        "alternateName": "Noooblien",
+        "url": "https://noooblien.github.io/",
+        "email": "mailto:rsm050501@gmail.com",
+        "jobTitle": "Tech Lead — Blockchain & AI Systems",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "InfraSingularity"
+        },
+        "founder": {
+          "@type": "Organization",
+          "name": "Veylix",
+          "url": "https://veylix.tech"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Raipur",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://github.com/Noooblien",
+          "https://www.linkedin.com/in/rahulsinghmaraskole/",
+          "https://x.com/noooblien",
+          "https://veylix.tech"
+        ]
+      }
     </script>
+
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("rsm-theme");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
+          }
+        } catch (e) {}
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+    <link rel="stylesheet" href="/css/styles.css" />
   </head>
   <body>
+    <div class="scroll-bar" aria-hidden="true"><span id="scroll-progress"></span></div>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="#hero">
-          <img class="brand-mark" src="/assets/favicon.svg" width="34" height="34" alt="" />
-          <span class="brand-name">Rahul Singh Maraskole</span>
+        <a class="brand" href="#top" aria-label="Rahul Singh Maraskole — Home">
+          <span class="brand-mark" aria-hidden="true">R<span class="brand-dot">.</span></span>
+          <span class="brand-text">
+            <strong>Rahul Maraskole</strong>
+            <span class="brand-handle">@noooblien</span>
+          </span>
         </a>
-        <button
-          class="nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="site-nav"
-          aria-label="Open menu"
-        >
-          <span aria-hidden="true"></span>
-        </button>
+
         <nav class="site-nav" id="site-nav" aria-label="Primary">
-          <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
+          <a href="#systems"><span class="nav-idx">01</span>Systems</a>
+          <a href="#experience"><span class="nav-idx">02</span>Track Record</a>
+          <a href="#stack"><span class="nav-idx">03</span>Stack</a>
+          <a href="#contact"><span class="nav-idx">04</span>Contact</a>
         </nav>
+
+        <div class="header-tools">
+          <button
+            class="tool-btn cmd-trigger"
+            type="button"
+            id="cmd-open"
+            aria-label="Open command menu"
+            title="Command menu (Ctrl+K or Cmd+K)"
+          >
+            <span class="mono">⌘K</span>
+          </button>
+          <button
+            class="tool-btn theme-toggle"
+            type="button"
+            id="theme-toggle"
+            aria-label="Switch color theme"
+            title="Toggle dark / light theme"
+          >
+            <svg class="icon-sun" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="10" cy="10" r="3.5" />
+              <path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" stroke-linecap="round" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M16.2 12.6A6.8 6.8 0 0 1 7.4 3.8a6.8 6.8 0 1 0 8.8 8.8Z" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button
+            class="tool-btn nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            aria-label="Open navigation menu"
+          >
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero" id="hero" aria-labelledby="hero-name">
-        <div class="wrap hero-grid">
-          <div class="reveal">
-            <p class="kicker">Lead Blockchain Engineer</p>
-            <h1 id="hero-name">Rahul Singh Maraskole</h1>
-            <p class="hero-title">Protocol infrastructure and AI × Web3 tooling</p>
-            <p class="lede">
-              I build blockchain protocol and infrastructure — validators, RPC and node systems,
-              shared sequencers, and smart contracts — and AI agent tooling at the intersection of
-              AI and Web3. Based in Raipur, India, and open to remote work.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#projects">View projects</a>
-              <a class="btn btn-ghost" href="#contact">Get in touch</a>
-            </div>
-          </div>
-
-          <aside class="now-card reveal" aria-label="Current snapshot">
-            <h2>Currently</h2>
-            <dl class="meta-list">
-              <div>
-                <dt>Role</dt>
-                <dd>Tech Lead, InfraSingularity</dd>
-              </div>
-              <div>
-                <dt>Since</dt>
-                <dd>May 2026</dd>
-              </div>
-              <div>
-                <dt>Focus</dt>
-                <dd>Institutional validator, RPC, and node infrastructure</dd>
-              </div>
-              <div>
-                <dt>Location</dt>
-                <dd>Raipur, India · Open to remote</dd>
-              </div>
-              <div>
-                <dt>Experience</dt>
-                <dd>7+ years</dd>
-              </div>
-            </dl>
-          </aside>
-        </div>
-      </section>
-
-      <section class="section" id="about" aria-labelledby="about-title">
+      <!-- HERO -->
+      <section class="hero" id="top" aria-labelledby="hero-heading">
+        <div class="hero-grid-bg" aria-hidden="true"></div>
         <div class="wrap">
-          <div class="section-head reveal">
-            <h2 id="about-title">About</h2>
-            <p>Protocol work, infrastructure, and agent systems — kept close to production constraints.</p>
+          <div class="telemetry-bar reveal">
+            <span class="status-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              OPEN TO REMOTE
+            </span>
+            <span class="telemetry-sep" aria-hidden="true">/</span>
+            <span class="mono">RAIPUR, IN · UTC+5:30</span>
+            <span class="telemetry-sep hide-sm" aria-hidden="true">/</span>
+            <span class="mono hide-sm" id="ist-clock" aria-label="Current local time in India">IST --:--:--</span>
+            <span class="telemetry-sep hide-md" aria-hidden="true">/</span>
+            <span class="mono hide-md">TECH LEAD @ INFRASINGULARITY</span>
           </div>
-          <div class="about-grid">
-            <div class="panel reveal">
-              <p>
-                I am a Lead Blockchain Engineer with more than seven years of experience. My work
-                centers on blockchain protocol and infrastructure: validators, RPC and node
-                infrastructure, shared sequencers, and smart contracts.
+
+          <div class="hero-layout">
+            <div class="hero-copy reveal">
+              <p class="hero-kicker mono">LEAD BLOCKCHAIN &amp; AI SYSTEMS ENGINEER</p>
+              <h1 id="hero-heading">
+                Rahul Singh<br />
+                Maraskole<span class="accent-period">.</span>
+              </h1>
+              <p class="hero-lede">
+                Building the <strong>trust, execution, and protocol layer</strong> for autonomous AI
+                agents and institutional Web3 infrastructure &mdash; validators, RPC systems, shared
+                sequencers, zkFHE, and zero-trust MCP gateways.
               </p>
-              <p>
-                I also build AI × Web3 systems and AI agent tooling, including Model Context Protocol
-                infrastructure for recording, securing, and coordinating agent execution.
-              </p>
-              <p>
-                I founded <a href="https://veylix.tech">Veylix</a>, an AI and product engineering
-                studio.
-              </p>
-              <!-- TODO: Add a short personal bio, education, or speaking notes if you want them on the site. -->
-            </div>
-            <div class="panel reveal">
-              <p>Areas of work</p>
-              <div class="chip-row" aria-label="Focus areas">
-                <span class="chip">Validators</span>
-                <span class="chip">RPC / node infra</span>
-                <span class="chip">Shared sequencers</span>
-                <span class="chip">Smart contracts</span>
-                <span class="chip">AI × Web3</span>
-                <span class="chip">AI agent tooling</span>
-                <span class="chip">MCP</span>
-              </div>
-              <!-- TODO: Add a languages / stack list if you want one published. Public GitHub READMEs mention Go, Solidity, and Kotlin on featured projects. -->
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <section class="section" id="experience" aria-labelledby="experience-title">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <h2 id="experience-title">Experience</h2>
-            <p>Current role, previous experience, and the studio I founded.</p>
-          </div>
-          <div class="timeline">
-            <article class="timeline-item reveal">
-              <p class="timeline-when">May 2026 — Present</p>
-              <div>
-                <h3>InfraSingularity</h3>
-                <p class="role">Tech Lead</p>
-                <p>
-                  Institutional validator, RPC, and node infrastructure provider. Leading technical
-                  work on validator, RPC, and node infrastructure.
-                </p>
-              </div>
-            </article>
-
-            <article class="timeline-item reveal">
-              <p class="timeline-when">Previously</p>
-              <div>
-                <h3>Airchains</h3>
-                <p>Previously at Airchains.</p>
-                <!-- TODO: Add Airchains role title, dates, and a short description of the work. Do not invent these. Public GitHub profile README currently lists Senior Lead Protocol Engineer @ Airchains. -->
-              </div>
-            </article>
-
-            <article class="timeline-item reveal">
-              <p class="timeline-when">Founder</p>
-              <div>
-                <h3>Veylix</h3>
-                <p class="role">AI and product engineering studio</p>
-                <p>
-                  Founder of <a href="https://veylix.tech">Veylix</a>, an AI and product engineering
-                  studio.
-                </p>
-                <!-- TODO: Add Veylix founding date if you want it listed. -->
-              </div>
-            </article>
-            <!-- TODO: Add earlier roles if you want the full 7+ year history on the page. -->
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="projects" aria-labelledby="projects-title">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <h2 id="projects-title">Projects</h2>
-            <p>Selected public repositories. Star counts refresh from GitHub when the API is reachable.</p>
-          </div>
-          <div class="project-grid">
-            <a class="project-card reveal" href="https://github.com/Noooblien/agentvcr">
-              <div class="project-top">
-                <h3>agentvcr</h3>
-                <span class="stars" data-stars-repo="Noooblien/agentvcr">2 stars</span>
-              </div>
-              <p>
-                Deterministic time-travel flight recorder, replay engine, and MCP hypervisor for AI
-                agents.
-              </p>
-              <div class="project-meta">
-                <span>Go</span>
-                <span>View repository →</span>
-              </div>
-            </a>
-
-            <a class="project-card reveal" href="https://github.com/Noooblien/mcpgate">
-              <div class="project-top">
-                <h3>mcpgate</h3>
-                <span class="stars" data-stars-repo="Noooblien/mcpgate">1 star</span>
-              </div>
-              <p>
-                Zero-trust MCP security gateway and prompt injection firewall, with RBAC and secret
-                redaction.
-              </p>
-              <div class="project-meta">
-                <span>Go</span>
-                <span>View repository →</span>
-              </div>
-            </a>
-
-            <a class="project-card reveal" href="https://github.com/Noooblien/agentad">
-              <div class="project-top">
-                <h3>agentad</h3>
-                <span class="stars" data-stars-repo="Noooblien/agentad">1 star</span>
-              </div>
-              <p>
-                Agent Advertising Protocol for machine-to-machine sponsored discovery and
-                monetization for AI agents.
-              </p>
-              <div class="project-meta">
-                <span>Go</span>
-                <span>View repository →</span>
-              </div>
-            </a>
-
-            <a class="project-card reveal" href="https://github.com/Noooblien/conflux">
-              <div class="project-top">
-                <h3>conflux</h3>
-                <span class="stars" data-stars-repo="Noooblien/conflux">0 stars</span>
-              </div>
-              <p>Modular, multi-chain shared sequencer written in Go.</p>
-              <div class="project-meta">
-                <span>Go</span>
-                <span>View repository →</span>
-              </div>
-            </a>
-
-            <a class="project-card reveal" href="https://github.com/Noooblien/timecapsule">
-              <div class="project-top">
-                <h3>timecapsule</h3>
-                <span class="stars" data-stars-repo="Noooblien/timecapsule">0 stars</span>
-              </div>
-              <p>
-                Self-hosted web archival engine with WARC export, DOM snapshots, search, and
-                time-travel replay.
-              </p>
-              <div class="project-meta">
-                <span>Go</span>
-                <span>View repository →</span>
-              </div>
-            </a>
-
-            <a class="project-card reveal" href="https://github.com/Noooblien/FractionalNFT1155">
-              <div class="project-top">
-                <h3>FractionalNFT1155</h3>
-                <span class="stars" data-stars-repo="Noooblien/FractionalNFT1155">0 stars</span>
-              </div>
-              <p>
-                ERC-1155 smart contract for fractionalizing property units, with owner-restricted
-                transfers and 48-hour approval expiry.
-              </p>
-              <div class="project-meta">
-                <span>Solidity</span>
-                <span>View repository →</span>
-              </div>
-            </a>
-
-            <a class="project-card reveal" href="https://github.com/Noooblien/tvos-zenith">
-              <div class="project-top">
-                <h3>tvos-zenith</h3>
-                <span class="stars" data-stars-repo="Noooblien/tvos-zenith">0 stars</span>
-              </div>
-              <p>Lightweight Apple TV aesthetic Leanback launcher for Android TV and AOSP.</p>
-              <div class="project-meta">
-                <span>Kotlin</span>
-                <span>View repository →</span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="contact" aria-labelledby="contact-title">
-        <div class="wrap">
-          <div class="contact-panel reveal">
-            <div>
-              <h2 id="contact-title">Contact</h2>
-              <p>
-                Open to remote work. The fastest way to reach me is GitHub or LinkedIn. You can also
-                find the studio at Veylix.
-              </p>
-              <div class="contact-actions">
-                <a class="btn btn-primary" href="https://www.linkedin.com/in/rahulsinghmaraskole/">LinkedIn</a>
-                <a class="btn btn-ghost" href="https://github.com/Noooblien">GitHub</a>
-              </div>
-              <!-- TODO: Add a public email address here if you want one listed. Do not invent an address. -->
-            </div>
-            <ul class="link-list">
-              <li>
-                <a href="https://github.com/Noooblien">
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#systems">
+                  Explore Systems
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M8 3v10m-4-4 4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+                <button class="btn btn-secondary" type="button" data-copy-email="rsm050501@gmail.com">
+                  <span data-copy-label>Copy Email</span>
+                  <span class="mono btn-sub">rsm050501@gmail.com</span>
+                </button>
+                <a class="btn btn-ghost" href="https://github.com/Noooblien" target="_blank" rel="noreferrer">
                   GitHub
-                  <span>github.com/Noooblien</span>
+                  <span aria-hidden="true">↗</span>
                 </a>
-              </li>
-              <li>
-                <a href="https://www.linkedin.com/in/rahulsinghmaraskole/">
-                  LinkedIn
-                  <span>rahulsinghmaraskole</span>
+              </div>
+            </div>
+
+            <!-- INTERACTIVE PROTOCOL BLUEPRINT INSPECTOR -->
+            <aside class="blueprint-panel reveal" aria-label="Interactive architecture inspector">
+              <div class="bp-chrome">
+                <div class="bp-title-group">
+                  <span class="bp-led" aria-hidden="true"></span>
+                  <span class="mono bp-window-title">ARCHITECTURE INSPECTOR</span>
+                </div>
+                <span class="mono bp-badge" id="bp-lang">GO · MCP</span>
+              </div>
+
+              <div class="bp-tabs" role="tablist" aria-label="Featured system architectures">
+                <button class="bp-tab is-active" type="button" role="tab" aria-selected="true" data-bp="mcpgate">
+                  MCPGate
+                </button>
+                <button class="bp-tab" type="button" role="tab" aria-selected="false" data-bp="agentvcr">
+                  AgentVCR
+                </button>
+                <button class="bp-tab" type="button" role="tab" aria-selected="false" data-bp="agentad">
+                  AgentAd
+                </button>
+                <button class="bp-tab" type="button" role="tab" aria-selected="false" data-bp="infra">
+                  Infra Mesh
+                </button>
+              </div>
+
+              <div class="bp-stage" id="bp-stage" role="tabpanel">
+                <!-- Populated & updated smoothly by JS; initial fallback rendered directly -->
+                <svg class="bp-svg" viewBox="0 0 460 176" fill="none" role="img" aria-label="MCPGate five-layer security gateway architecture">
+                  <defs>
+                    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M1 1l6 3-6 3" fill="none" stroke="currentColor" stroke-width="1.4" />
+                    </marker>
+                  </defs>
+                  <g class="svg-grid" opacity="0.14">
+                    <path d="M0 44h460M0 88h460M0 132h460M115 0v176M230 0v176M345 0v176" stroke="currentColor" stroke-dasharray="2 4" />
+                  </g>
+                  <!-- Connection lines -->
+                  <path class="flow-line" d="M104 88h36" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)" />
+                  <path class="flow-line" d="M320 88h36" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)" />
+                  <path class="flow-pulse" d="M104 88h36" stroke="#FF551F" stroke-width="2" />
+                  <path class="flow-pulse delay-1" d="M320 88h36" stroke="#22C55E" stroke-width="2" />
+
+                  <!-- Node 1: Agent -->
+                  <rect x="16" y="56" width="88" height="64" rx="5" class="svg-node" />
+                  <text x="60" y="83" text-anchor="middle" class="svg-label">AGENT</text>
+                  <text x="60" y="100" text-anchor="middle" class="svg-sub">JSON-RPC</text>
+
+                  <!-- Node 2: MCPGate 5-Layer Core -->
+                  <rect x="142" y="20" width="176" height="136" rx="6" class="svg-core" />
+                  <text x="230" y="40" text-anchor="middle" class="svg-core-title">MCPGATE (:8089)</text>
+                  <rect x="156" y="50" width="148" height="17" rx="3" class="svg-layer" />
+                  <text x="230" y="62" text-anchor="middle" class="svg-layer-txt">L1-2 · Rate Limit &amp; RBAC</text>
+                  <rect x="156" y="73" width="148" height="17" rx="3" class="svg-layer accent" />
+                  <text x="230" y="85" text-anchor="middle" class="svg-layer-txt">L3 · Injection Firewall</text>
+                  <rect x="156" y="96" width="148" height="17" rx="3" class="svg-layer" />
+                  <text x="230" y="108" text-anchor="middle" class="svg-layer-txt">L4 · Secret &amp; PII Redactor</text>
+                  <rect x="156" y="119" width="148" height="17" rx="3" class="svg-layer" />
+                  <text x="230" y="131" text-anchor="middle" class="svg-layer-txt">L5 · SHA-256 Audit Chain</text>
+
+                  <!-- Node 3: MCP Server -->
+                  <rect x="358" y="56" width="86" height="64" rx="5" class="svg-node ok" />
+                  <text x="401" y="83" text-anchor="middle" class="svg-label">MCP HOST</text>
+                  <text x="401" y="100" text-anchor="middle" class="svg-sub">SANITIZED</text>
+                </svg>
+              </div>
+
+              <div class="bp-summary" id="bp-summary">
+                Five-layer zero-trust security gateway intercepting MCP tool calls with prompt-injection defense, HMAC secret redaction, and tamper-evident SHA-256 audit trails.
+              </div>
+
+              <div class="bp-specs" id="bp-specs">
+                <div><span class="mono bp-spec-k">LAYERS</span><strong>5-Gate Proxy</strong></div>
+                <div><span class="mono bp-spec-k">TRANSPORT</span><strong>HTTP / SSE</strong></div>
+                <div><span class="mono bp-spec-k">AUDIT</span><strong>SHA-256 Chain</strong></div>
+              </div>
+
+              <div class="bp-cmd">
+                <code id="bp-command">mcpgate serve --port 8089 --upstream http://localhost:8080</code>
+                <button class="bp-copy mono" type="button" id="bp-copy" aria-label="Copy command">Copy</button>
+              </div>
+
+              <div class="bp-footer">
+                <span class="mono bp-path" id="bp-repo-name">github.com/Noooblien/mcpgate</span>
+                <a class="mono bp-link" id="bp-repo-link" href="https://github.com/Noooblien/mcpgate" target="_blank" rel="noreferrer">Open Source ↗</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIGNAL STRIP -->
+      <section class="signal-strip" aria-label="Career highlights">
+        <div class="wrap signal-grid">
+          <div class="signal-cell reveal">
+            <span class="mono signal-k">01 / CURRENT ROLE</span>
+            <strong>Tech Lead, InfraSingularity</strong>
+            <span>May 2026 &ndash; Present · Institutional Validators, RPC &amp; AI&times;Web3</span>
+          </div>
+          <div class="signal-cell reveal">
+            <span class="mono signal-k">02 / PREVIOUSLY</span>
+            <strong>Senior Lead Protocol Engineer</strong>
+            <span>Airchains · Production zkFHE &amp; Verifiable zkML Oracles</span>
+          </div>
+          <div class="signal-cell reveal">
+            <span class="mono signal-k">03 / STUDIO</span>
+            <strong>Founder, <a href="https://veylix.tech" target="_blank" rel="noreferrer">Veylix ↗</a></strong>
+            <span>AI Agents, MCP Tooling, MVPs &amp; Web3 Engineering</span>
+          </div>
+          <div class="signal-cell reveal">
+            <span class="mono signal-k">04 / TENURE</span>
+            <strong>7+ Years in Production</strong>
+            <span>Distributed Protocols, Cryptography &amp; Autonomous Systems</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 / SYSTEMS & OPEN SOURCE -->
+      <section class="section" id="systems" aria-labelledby="systems-heading">
+        <div class="wrap">
+          <div class="section-header reveal">
+            <div>
+              <p class="section-index mono">01 / SYSTEMS &amp; OPEN SOURCE</p>
+              <h2 id="systems-heading">Production-grade protocols &amp; agent infrastructure.</h2>
+            </div>
+            <div class="filter-bar" role="group" aria-label="Filter repositories by category">
+              <button class="filter-btn is-active" type="button" data-filter="all">All <span class="mono">07</span></button>
+              <button class="filter-btn" type="button" data-filter="ai">AI Agent Infra <span class="mono">03</span></button>
+              <button class="filter-btn" type="button" data-filter="web3">Protocol &amp; Web3 <span class="mono">02</span></button>
+              <button class="filter-btn" type="button" data-filter="systems">Systems <span class="mono">02</span></button>
+            </div>
+          </div>
+
+          <!-- Flagship 3 -->
+          <div class="flagship-grid" id="flagship-grid">
+            <article class="sys-card is-featured reveal" data-category="ai">
+              <div class="sys-head">
+                <span class="mono sys-code">SYS-01 · FLAGSHIP</span>
+                <div class="sys-badges">
+                  <span class="mono lang-tag"><i class="lang-dot lang-go"></i>Go</span>
+                  <span class="mono star-tag" data-stars-repo="Noooblien/agentvcr">★ 2</span>
+                </div>
+              </div>
+              <h3><a href="https://github.com/Noooblien/agentvcr" target="_blank" rel="noreferrer">AgentVCR</a></h3>
+              <p class="sys-desc">
+                Deterministic flight recorder, zero-dependency replay engine, and MCP hypervisor for
+                autonomous AI agents.
+              </p>
+              <ul class="sys-bullets">
+                <li>Transparent proxy with zero code changes via SDK <code>base_url</code></li>
+                <li>Monotonic payload hashing and step-<em>N</em> time-travel trajectory forking</li>
+                <li>Temporal logic model checking (TLA+) and anomaly circuit breaker</li>
+              </ul>
+              <div class="sys-foot">
+                <span class="mono">Flight Recorder · TLA+ · MCP</span>
+                <a class="sys-link mono" href="https://github.com/Noooblien/agentvcr" target="_blank" rel="noreferrer">Repository ↗</a>
+              </div>
+            </article>
+
+            <article class="sys-card is-featured reveal" data-category="ai">
+              <div class="sys-head">
+                <span class="mono sys-code">SYS-02 · FLAGSHIP</span>
+                <div class="sys-badges">
+                  <span class="mono lang-tag"><i class="lang-dot lang-go"></i>Go</span>
+                  <span class="mono star-tag" data-stars-repo="Noooblien/mcpgate">★ 1</span>
+                </div>
+              </div>
+              <h3><a href="https://github.com/Noooblien/mcpgate" target="_blank" rel="noreferrer">MCPGate</a></h3>
+              <p class="sys-desc">
+                Zero-trust Model Context Protocol security gateway, prompt-injection firewall,
+                dynamic RBAC enforcer, and secret pseudonymizer.
+              </p>
+              <ul class="sys-bullets">
+                <li>5-layer defense: per-agent rate limits, RBAC, SSRF &amp; path guards</li>
+                <li>Unicode/Base64 injection firewall with honeytoken leak traps</li>
+                <li>HMAC secret/PII redaction and append-only SHA-256 audit ledger</li>
+              </ul>
+              <div class="sys-foot">
+                <span class="mono">Zero-Trust · Firewall · SSE</span>
+                <a class="sys-link mono" href="https://github.com/Noooblien/mcpgate" target="_blank" rel="noreferrer">Repository ↗</a>
+              </div>
+            </article>
+
+            <article class="sys-card is-featured reveal" data-category="ai">
+              <div class="sys-head">
+                <span class="mono sys-code">SYS-03 · FLAGSHIP</span>
+                <div class="sys-badges">
+                  <span class="mono lang-tag"><i class="lang-dot lang-go"></i>Go</span>
+                  <span class="mono star-tag" data-stars-repo="Noooblien/agentad">★ 1</span>
+                </div>
+              </div>
+              <h3><a href="https://github.com/Noooblien/agentad" target="_blank" rel="noreferrer">AgentAd (AAP)</a></h3>
+              <p class="sys-desc">
+                Zero-jailbreak, machine-to-machine sponsored discovery and monetization protocol for
+                the agentic web.
+              </p>
+              <ul class="sys-bullets">
+                <li>Sub-50ms quality-weighted Vickrey RTB auction engine</li>
+                <li>Typed factsheet spec (<code>/.well-known/agent-ads.json</code>) + AST purifier</li>
+                <li>Ed25519 Proof-of-Impression receipts and 70/20/10 escrow clearing</li>
+              </ul>
+              <div class="sys-foot">
+                <span class="mono">&lt;50ms RTB · Ed25519 · MCP</span>
+                <a class="sys-link mono" href="https://github.com/Noooblien/agentad" target="_blank" rel="noreferrer">Repository ↗</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Secondary Engineering Index -->
+          <div class="index-heading mono reveal">MORE PUBLIC ENGINEERING</div>
+          <div class="repo-index" id="repo-index">
+            <a class="repo-row reveal" href="https://github.com/Noooblien/conflux" target="_blank" rel="noreferrer" data-category="web3">
+              <div class="repo-row-main">
+                <div class="repo-row-title">
+                  <span class="mono repo-num">04</span>
+                  <h3>Conflux</h3>
+                  <span class="mono repo-domain">Shared Sequencer</span>
+                </div>
+                <p>
+                  Modular multi-chain shared sequencer with configurable TPS intake, per-chain
+                  batching, dynamic <code>vmSpaceId</code> chain registry, LevelDB storage, and
+                  Prometheus telemetry.
+                </p>
+              </div>
+              <div class="repo-row-meta mono">
+                <span class="lang-tag"><i class="lang-dot lang-go"></i>Go</span>
+                <span class="star-tag" data-stars-repo="Noooblien/conflux">★ 0</span>
+                <span class="row-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+
+            <a class="repo-row reveal" href="https://github.com/Noooblien/timecapsule" target="_blank" rel="noreferrer" data-category="systems">
+              <div class="repo-row-main">
+                <div class="repo-row-title">
+                  <span class="mono repo-num">05</span>
+                  <h3>TimeCapsule</h3>
+                  <span class="mono repo-domain">Web Archival Engine</span>
+                </div>
+                <p>
+                  Zero-dependency self-hosted Wayback Machine in pure Go: ISO 28500 WARC suites,
+                  hermetic single-file DOM snapshots, RFC 7089 Memento APIs, LCS temporal diffing,
+                  and SHA-256 Merkle + Ed25519 proofs.
+                </p>
+              </div>
+              <div class="repo-row-meta mono">
+                <span class="lang-tag"><i class="lang-dot lang-go"></i>Go</span>
+                <span class="star-tag" data-stars-repo="Noooblien/timecapsule">★ 0</span>
+                <span class="row-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+
+            <a class="repo-row reveal" href="https://github.com/Noooblien/FractionalNFT1155" target="_blank" rel="noreferrer" data-category="web3">
+              <div class="repo-row-main">
+                <div class="repo-row-title">
+                  <span class="mono repo-num">06</span>
+                  <h3>FractionalNFT1155</h3>
+                  <span class="mono repo-domain">Smart Contracts</span>
+                </div>
+                <p>
+                  ERC-1155 real-estate fractionalization contract featuring owner-restricted
+                  transfers, 48-hour approval expiry, UUPS upgradability, RBAC, and pausability.
+                </p>
+              </div>
+              <div class="repo-row-meta mono">
+                <span class="lang-tag"><i class="lang-dot lang-sol"></i>Solidity</span>
+                <span class="star-tag" data-stars-repo="Noooblien/FractionalNFT1155">★ 0</span>
+                <span class="row-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+
+            <a class="repo-row reveal" href="https://github.com/Noooblien/tvos-zenith" target="_blank" rel="noreferrer" data-category="systems">
+              <div class="repo-row-main">
+                <div class="repo-row-title">
+                  <span class="mono repo-num">07</span>
+                  <h3>tvOS Zenith</h3>
+                  <span class="mono repo-domain">Android TV / AOSP</span>
+                </div>
+                <p>
+                  Air-gapped Apple TV aesthetic Leanback launcher built for legacy 1&ndash;2 GB RAM
+                  Android TVs: &lt;18 MB PSS RAM, locked 60 FPS D-pad navigation, zero trackers,
+                  and OWASP-hardened IPC.
+                </p>
+              </div>
+              <div class="repo-row-meta mono">
+                <span class="lang-tag"><i class="lang-dot lang-kt"></i>Kotlin</span>
+                <span class="star-tag" data-stars-repo="Noooblien/tvos-zenith">★ 0</span>
+                <span class="row-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 / TRACK RECORD -->
+      <section class="section" id="experience" aria-labelledby="experience-heading">
+        <div class="wrap">
+          <div class="split-layout">
+            <div class="split-side reveal">
+              <p class="section-index mono">02 / TRACK RECORD</p>
+              <h2 id="experience-heading">Close to production constraints.</h2>
+              <p class="side-copy">
+                Seven-plus years shipping core blockchain infrastructure, applied cryptography, and
+                deterministic runtime tooling where uptime, latency, and security boundaries are
+                non-negotiable.
+              </p>
+              <div class="mini-callout">
+                <span class="mono">BASE</span>
+                <p>Raipur, India &middot; Collaborating globally with distributed engineering teams.</p>
+              </div>
+            </div>
+
+            <div class="ledger">
+              <article class="ledger-item reveal">
+                <div class="ledger-meta">
+                  <span class="mono ledger-date">MAY 2026 &mdash; PRESENT</span>
+                  <span class="mono ledger-tag is-live">CURRENT</span>
+                </div>
+                <div class="ledger-body">
+                  <h3>InfraSingularity</h3>
+                  <p class="ledger-role">Tech Lead &middot; Lead AI Engineer (AI + Web3)</p>
+                  <p>
+                    Leading technical architecture across institutional validator, RPC, and node
+                    infrastructure while engineering the AI &times; Web3 orchestration layer.
+                  </p>
+                  <ul class="ledger-points">
+                    <li>Architecting cryptographic identity and intent-scoped authorization for multi-agent systems.</li>
+                    <li>Building zero-knowledge verification frameworks so autonomous agents safely interact with tools and capital within provably bounded constraints.</li>
+                    <li>Engineering AI-native orchestration for validators, sequencers, indexers, and RPC nodes with deterministic human-in-the-loop governance.</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="ledger-item reveal">
+                <div class="ledger-meta">
+                  <span class="mono ledger-date">PREVIOUSLY</span>
+                  <span class="mono ledger-tag">PROTOCOL</span>
+                </div>
+                <div class="ledger-body">
+                  <h3>Airchains</h3>
+                  <p class="ledger-role">Senior Lead Protocol Engineer</p>
+                  <p>
+                    Led core protocol engineering focused on privacy-preserving computation and
+                    verifiable off-chain execution.
+                  </p>
+                  <ul class="ledger-points">
+                    <li>Shipped production zkFHE (Zero-Knowledge Fully Homomorphic Encryption) infrastructure.</li>
+                    <li>Engineered verifiable zkML oracles bridging cryptographic proofs with machine learning workloads.</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="ledger-item reveal">
+                <div class="ledger-meta">
+                  <span class="mono ledger-date">FOUNDER</span>
+                  <span class="mono ledger-tag">STUDIO</span>
+                </div>
+                <div class="ledger-body">
+                  <h3>
+                    <a href="https://veylix.tech" target="_blank" rel="noreferrer">Veylix ↗</a>
+                  </h3>
+                  <p class="ledger-role">Founder &middot; AI &amp; Product Engineering Studio</p>
+                  <p>
+                    Founded <a href="https://veylix.tech" target="_blank" rel="noreferrer">Veylix</a>
+                    to partner with founders and engineering leaders on fixed-scope sprints for AI
+                    agents, MCP servers, workflow automation, MVPs, and Web3 infrastructure.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 / TECHNICAL STACK -->
+      <section class="section" id="stack" aria-labelledby="stack-heading">
+        <div class="wrap">
+          <div class="section-header reveal">
+            <div>
+              <p class="section-index mono">03 / TECHNICAL CAPABILITIES</p>
+              <h2 id="stack-heading">Languages, runtimes &amp; cryptographic primitives.</h2>
+            </div>
+            <p class="header-note">
+              Core tools used in production systems and open-source protocols.
+            </p>
+          </div>
+
+          <div class="stack-matrix">
+            <div class="stack-col reveal">
+              <div class="stack-col-head">
+                <span class="mono">01</span>
+                <h3>Languages</h3>
+              </div>
+              <ul>
+                <li><strong>Go</strong> <span>Proxies, sequencers, daemons</span></li>
+                <li><strong>Rust</strong> <span>Protocol &amp; crypto primitives</span></li>
+                <li><strong>Solidity</strong> <span>ERC standards &amp; EVM contracts</span></li>
+                <li><strong>TypeScript</strong> <span>SDKs &amp; web interfaces</span></li>
+                <li><strong>Python</strong> <span>Agent workflows &amp; ML tooling</span></li>
+                <li><strong>Kotlin</strong> <span>Android TV &amp; AOSP systems</span></li>
+              </ul>
+            </div>
+
+            <div class="stack-col reveal">
+              <div class="stack-col-head">
+                <span class="mono">02</span>
+                <h3>Agentic Runtime</h3>
+              </div>
+              <ul>
+                <li><strong>Model Context Protocol</strong> <span>MCP gateways &amp; hypervisors</span></li>
+                <li><strong>WASM / WASI</strong> <span>Ephemeral execution sandboxing</span></li>
+                <li><strong>PBFT / Raft</strong> <span>Multi-agent consensus</span></li>
+                <li><strong>Trajectory Replay</strong> <span>Deterministic flight recording</span></li>
+                <li><strong>Injection Defense</strong> <span>AST purifiers &amp; RBAC firewalls</span></li>
+              </ul>
+            </div>
+
+            <div class="stack-col reveal">
+              <div class="stack-col-head">
+                <span class="mono">03</span>
+                <h3>Applied Cryptography</h3>
+              </div>
+              <ul>
+                <li><strong>ZK-SNARKs</strong> <span>Groth16 &amp; Plonk circuits</span></li>
+                <li><strong>zkFHE / FHE</strong> <span>Encrypted computation &amp; zkML</span></li>
+                <li><strong>Ed25519</strong> <span>Signed PoI &amp; audit attestation</span></li>
+                <li><strong>Post-Quantum</strong> <span>ML-KEM &amp; Dilithium schemes</span></li>
+                <li><strong>Hardware Enclaves</strong> <span>AMD SEV-SNP attestation</span></li>
+              </ul>
+            </div>
+
+            <div class="stack-col reveal">
+              <div class="stack-col-head">
+                <span class="mono">04</span>
+                <h3>Distributed &amp; Web3</h3>
+              </div>
+              <ul>
+                <li><strong>Validator Infra</strong> <span>Institutional staking &amp; HA nodes</span></li>
+                <li><strong>RPC &amp; Sequencers</strong> <span>Multi-chain ordering &amp; batching</span></li>
+                <li><strong>EVM &amp; Cosmos SDK</strong> <span>Protocol-level engineering</span></li>
+                <li><strong>eBPF &amp; Prometheus</strong> <span>Low-overhead telemetry</span></li>
+                <li><strong>Reverse Proxies</strong> <span>High-throughput HTTP/SSE</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 / CONTACT -->
+      <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
+        <div class="wrap">
+          <div class="contact-box reveal">
+            <div class="contact-left">
+              <p class="section-index mono">04 / CONTACT</p>
+              <h2 id="contact-heading">Let&rsquo;s build something that survives production.</h2>
+              <p class="contact-lede">
+                Open to remote technical leadership, protocol advisory, and hard problems at the
+                intersection of AI agents, cryptography, and decentralized infrastructure. For
+                studio engagements, reach out via <a href="https://veylix.tech" target="_blank" rel="noreferrer">Veylix</a>.
+              </p>
+
+              <div class="contact-primary-row">
+                <a class="btn btn-primary" href="mailto:rsm050501@gmail.com">
+                  Email Rahul ↗
                 </a>
-              </li>
-              <li>
-                <a href="https://veylix.tech">
-                  Veylix
-                  <span>veylix.tech</span>
-                </a>
-              </li>
-            </ul>
+                <button class="btn btn-secondary" type="button" data-copy-email="rsm050501@gmail.com">
+                  <span data-copy-label>Copy Address</span>
+                  <span class="mono btn-sub">rsm050501@gmail.com</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-channels">
+              <a class="channel-row" href="https://github.com/Noooblien" target="_blank" rel="noreferrer">
+                <div>
+                  <strong>GitHub</strong>
+                  <span class="mono">github.com/Noooblien</span>
+                </div>
+                <span class="channel-arrow mono" aria-hidden="true">↗</span>
+              </a>
+              <a class="channel-row" href="https://www.linkedin.com/in/rahulsinghmaraskole/" target="_blank" rel="noreferrer">
+                <div>
+                  <strong>LinkedIn</strong>
+                  <span class="mono">in/rahulsinghmaraskole</span>
+                </div>
+                <span class="channel-arrow mono" aria-hidden="true">↗</span>
+              </a>
+              <a class="channel-row" href="https://x.com/noooblien" target="_blank" rel="noreferrer">
+                <div>
+                  <strong>X / Twitter</strong>
+                  <span class="mono">@noooblien</span>
+                </div>
+                <span class="channel-arrow mono" aria-hidden="true">↗</span>
+              </a>
+              <a class="channel-row" href="https://veylix.tech" target="_blank" rel="noreferrer">
+                <div>
+                  <strong>Veylix Studio</strong>
+                  <span class="mono">veylix.tech</span>
+                </div>
+                <span class="channel-arrow mono" aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -359,10 +706,37 @@
 
     <footer class="site-footer">
       <div class="wrap footer-inner">
-        <p>© <span data-year>2026</span> Rahul Singh Maraskole</p>
-        <p>Raipur, India · Open to remote</p>
+        <p class="mono">&copy; <span data-year>2026</span> RAHUL SINGH MARASKOLE</p>
+        <p class="mono">RAIPUR, INDIA &middot; OPEN TO REMOTE &middot; PRESS <kbd>⌘K</kbd></p>
       </div>
     </footer>
+
+    <!-- COMMAND PALETTE -->
+    <div class="cmd-backdrop" id="cmd-modal" hidden>
+      <div class="cmd-dialog" role="dialog" aria-modal="true" aria-labelledby="cmd-title">
+        <div class="cmd-head">
+          <span class="mono cmd-prompt" aria-hidden="true">&gt;</span>
+          <input
+            type="text"
+            id="cmd-input"
+            placeholder="Jump to section, open repository, or run action..."
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Search commands"
+          />
+          <button class="cmd-esc mono" type="button" id="cmd-close" aria-label="Close command menu">ESC</button>
+        </div>
+        <p class="sr-only" id="cmd-title">Quick navigation command palette</p>
+        <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
+        <div class="cmd-foot mono">
+          <span>↑↓ Navigate</span>
+          <span>↵ Execute</span>
+          <span>ESC Close</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast mono" id="toast" role="status" aria-live="polite" hidden></div>
 
     <script src="/js/main.js" defer></script>
   </body>
